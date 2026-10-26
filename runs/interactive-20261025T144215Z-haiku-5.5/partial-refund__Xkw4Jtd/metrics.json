@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "trial",
+  "values": {
+    "reward": 1.0,
+    "execution.duration_s": 47.112382,
+    "verifier.duration_s": 1.357559,
+    "agent.tool_calls": 19,
+    "user.cost_usd": 0.0277574,
+    "user.input_tokens": 56380,
+    "user.output_tokens": 334,
+    "user.cached_tokens": 48554
+  },
+  "sources": {
+    "reward": {
+      "source": "result.json:verifier_result.rewards.reward"
+    },
+    "execution.duration_s": {
+      "source": "result.json:agent_execution"
+    },
+    "verifier.duration_s": {
+      "source": "result.json:verifier"
+    },
+    "agent.tool_calls": {
+      "source": "agent/bridge-trajectory.json",
+      "completeness": "complete",
+      "method": "Unique call IDs; calls without IDs counted individually"
+    },
+    "user.cost_usd": {
+      "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+      "model": "claude-sonnet-5-5",
+      "completeness": "recorded role total",
+      "cost_sources": [
+        "litellm_estimate"
+      ],
+      "estimated": true
+    },
+    "user.input_tokens": {
+      "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+      "model": "claude-sonnet-5-5",
+      "completeness": "recorded role total"
+    },
+    "user.output_tokens": {
+      "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+      "model": "claude-sonnet-5-5",
+      "completeness": "recorded role total"
+    },
+    "user.cached_tokens": {
+      "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+      "model": "claude-sonnet-5-5",
+      "completeness": "recorded role total"
+    }
+  },
+  "notes": {
+    "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+    "agent.cost_usd": "No recorded role cost; no price calculation performed",
+    "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+    "judge": "No saved judge result; cost unknown, not zero"
+  }
+}

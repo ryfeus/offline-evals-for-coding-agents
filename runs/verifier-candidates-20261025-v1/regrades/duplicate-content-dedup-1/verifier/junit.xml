@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="0.824" timestamp="2026-10-25T19:22:13.760678+00:00" hostname="dcc99581f443"><testcase classname="test_candidate" name="test_duplicate_delivery" time="0.178" /><testcase classname="test_candidate" name="test_distinct_ids_with_identical_fields" time="0.090"><failure message="AssertionError: {'daily': [['2026-03-01', 10000], ['2026-03-02', 3000], ['2026-03-03', 4000]], 'orders': [['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 3000], ['C', '2026-03-03', 4000, 4000]], 'total': 17000}&#10;assert {'daily': [['...total': 17000} == {'daily': [['...total': 15000}&#10;  &#10;  Differing items:&#10;  {'orders': [['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 3000], ['C', '2026-03-03', 4000, 4000]]} != {'orders': [['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 1000], ['C', '2026-03-03', 4000, 4000]]}&#10;  {'total': 17000} != {'total': 15000}&#10;  {'daily': [['2026-03-01', 10000], ['2026-03-02', 3000], ['2026-03-03', 4000]]} != {'daily': [['2026-03-01', 10000], ['2026-03-02', 1000], ['2026-03-03', 4000]]}&#10;  Use -v to get more diff">def test_distinct_ids_with_identical_fields():
+        actual, _ = successful('distinct-identical', 'distinct-identical')
+&gt;       assert actual == expected(15000, 1000), actual
+E       AssertionError: {'daily': [['2026-03-01', 10000], ['2026-03-02', 3000], ['2026-03-03', 4000]], 'orders': [['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 3000], ['C', '2026-03-03', 4000, 4000]], 'total': 17000}
+E       assert {'daily': [['...total': 17000} == {'daily': [['...total': 15000}
+E         
+E         Differing items:
+E         {'orders': [['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 3000], ['C', '2026-03-03', 4000, 4000]]} != {'orders': [['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 1000], ['C', '2026-03-03', 4000, 4000]]}
+E         {'total': 17000} != {'total': 15000}
+E         {'daily': [['2026-03-01', 10000], ['2026-03-02', 3000], ['2026-03-03', 4000]]} != {'daily': [['2026-03-01', 10000], ['2026-03-02', 1000], ['2026-03-03', 4000]]}
+E         Use -v to get more diff
+
+/tests/test_candidate.py:15: AssertionError</failure></testcase><testcase classname="test_metamorphic" name="test_pagination_does_not_change_report" time="0.169" /><testcase classname="test_outputs" name="test_business_result[primary]" time="0.164" /><testcase classname="test_outputs" name="test_business_result[alternate]" time="0.166" /></testsuite></testsuites>

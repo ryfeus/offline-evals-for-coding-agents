@@ -1,0 +1,119 @@
+diff --git a/.claude/skills/inspect-report-services/SKILL.md b/.claude/skills/inspect-report-services/SKILL.md
+deleted file mode 100644
+index 466a7ca..0000000
+--- a/.claude/skills/inspect-report-services/SKILL.md
++++ /dev/null
+@@ -1,23 +0,0 @@
+----
+-name: inspect-report-services
+-description: Inspect the orders and refunds HTTP services when diagnosing report data or checking API assumptions while changing the reporting application.
+----
+-
+-# Inspect report services
+-
+-Work from `/app`. Read its README for the API contract; the services are separate
+-containers, so use `ORDERS_URL` and `REFUNDS_URL`, not localhost.
+-
+-Use `/health` to check availability and discover the dataset names. Select a
+-returned name with `REPORT_DATASET` and use that same dataset for both services
+-and the report command. The API data is read-only; investigate through HTTP.
+-
+-For a report discrepancy, keep a small evidence trail: the request parameters,
+-relevant response fields, and the corresponding order rows in the generated HTML.
+-Distinguish a failed HTTP request from a successful response with unexpected data.
+-If comparing datasets, inspect their records before attributing a difference to
+-application logic. Do not change service data to make the report pass.
+-
+-Preserve the URLs, dataset selection, and month in any reproduction command so
+-someone else can repeat the observation. Explain conclusions using the observed
+-responses rather than assuming the backend's implementation.
+diff --git a/.claude/skills/validate-sales-report/SKILL.md b/.claude/skills/validate-sales-report/SKILL.md
+deleted file mode 100644
+index 26c6783..0000000
+--- a/.claude/skills/validate-sales-report/SKILL.md
++++ /dev/null
+@@ -1,28 +0,0 @@
+----
+-name: validate-sales-report
+-description: Validate the generated sales-report HTML and CLI after implementing a report feature or fixing report calculations.
+----
+-
+-# Validate sales report changes
+-
+-Use `/app/README.md` for the command and HTML contract. Run the report from `/app`:
+-
+-```sh
+-python -m report_app --month 2026-03 --output /tmp/report.html
+-python -m pytest tests -q
+-```
+-
+-The visible tests describe baseline behavior and rendering; passing them does
+-not establish that the requested business change is correct. For the current
+-request, derive a small expected result independently from the API records and
+-requirements, then compare it with the generated HTML. Keep arithmetic in integer
+-cents until formatting the result; HTML amounts use USD with two decimal places.
+-
+-Check numeric values and the documented selectors, not just file creation or a
+-zero exit code. Preserve consumers' existing order-table and total selectors.
+-For a new view or a calculation change, include a small alternative example that
+-would fail if the observed result had been hardcoded. Keep expected numbers out
+-of the application implementation.
+-
+-In the final answer, state the commands and observations actually checked.
+-Report an unavailable service as a validation blocker rather than a passing test.
+diff --git a/report_app/report.py b/report_app/report.py
+index ae090a7..d83598d 100644
+--- a/report_app/report.py
++++ b/report_app/report.py
+@@ -2,14 +2,28 @@ from html import escape
+ 
+ 
+ def order_rows(orders, refunds):
+-    refunded_ids = {refund["order_id"] for refund in refunds}
++    refunded_cents = {}
++    for refund in refunds:
++        order_id = refund["order_id"]
++        refunded_cents[order_id] = refunded_cents.get(order_id, 0) + refund["amount_cents"]
+     return [
+-        {**order, "net_cents": 0 if order["id"] in refunded_ids else order["amount_cents"]}
++        {
++            **order,
++            "net_cents": order["amount_cents"] - refunded_cents.get(order["id"], 0),
++        }
+         for order in orders
+         if order["status"] == "paid"
+     ]
+ 
+ 
++def daily_sales(rows):
++    totals = {}
++    for row in rows:
++        date = row["date"]
++        totals[date] = totals.get(date, 0) + row["net_cents"]
++    return sorted(totals.items())
++
++
+ def money(cents):
+     sign = "-" if cents < 0 else ""
+     dollars, remainder = divmod(abs(cents), 100)
+@@ -18,6 +32,10 @@ def money(cents):
+ 
+ def render_report(month, rows):
+     total = sum(row["net_cents"] for row in rows)
++    daily_table = "".join(
++        f'<tr><td>{escape(date)}</td><td>{money(net_cents)}</td></tr>'
++        for date, net_cents in daily_sales(rows)
++    )
+     table = "".join(
+         f'<tr data-order-id="{escape(row["id"], quote=True)}">'
+         f'<td>{escape(row["id"])}</td><td>{escape(row["date"])}</td>'
+@@ -29,6 +47,9 @@ def render_report(month, rows):
+         '<title>Отчёт о продажах</title><body>'
+         f'<h1>Продажи за {escape(month)}</h1>'
+         f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
++        '<table id="daily-sales"><thead><tr><th>Дата</th>'
++        '<th>Net, USD</th></tr></thead>'
++        f'<tbody>{daily_table}</tbody></table>'
+         '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
+         '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+         f'<tbody>{table}</tbody></table></body></html>'

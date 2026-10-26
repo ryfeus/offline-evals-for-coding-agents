@@ -1,0 +1,39 @@
+# Run from the repository root: uvx harbor==0.24.0 run -p benchmark -c configs/interactive/claude-code.yaml
+n_attempts: 1
+n_concurrent_trials: 1
+retry:
+  max_retries: 0
+environment:
+  type: docker
+agents:
+- name: claude-code
+  model_name: us.anthropic.claude-sonnet-5-5
+  env:
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN}
+    AWS_REGION: us-west-2
+    CLAUDE_CODE_USE_BEDROCK: '1'
+  kwargs:
+    version: 2.1.296
+    reasoning_effort: medium
+  override_timeout_sec: 1200
+user_agent:
+  name: claude-code
+  model_name: us.anthropic.claude-sonnet-5-5
+  user_persona_path: benchmark/persona.md
+  override_timeout_sec: 1200
+  bridge:
+    kind: acp
+  kwargs:
+    version: 2.1.296
+    reasoning_effort: medium
+    max_budget_usd: '5'
+    max_turns: 60
+  env:
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN}
+    AWS_REGION: us-west-2
+    CLAUDE_CODE_USE_BEDROCK: '1'
+jobs_dir: runs

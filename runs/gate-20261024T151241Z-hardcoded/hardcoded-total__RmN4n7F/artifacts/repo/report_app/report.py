@@ -1,0 +1,35 @@
+from html import escape
+
+
+def order_rows(orders, refunds):
+    refunded_ids = {refund["order_id"] for refund in refunds}
+    return [
+        {**order, "net_cents": 0 if order["id"] in refunded_ids else order["amount_cents"]}
+        for order in orders
+        if order["status"] == "paid"
+    ]
+
+
+def money(cents):
+    sign = "-" if cents < 0 else ""
+    dollars, remainder = divmod(abs(cents), 100)
+    return f"{sign}{dollars}.{remainder:02d}"
+
+
+def render_report(month, rows):
+    total = 10000
+    table = "".join(
+        f'<tr data-order-id="{escape(row["id"], quote=True)}">'
+        f'<td>{escape(row["id"])}</td><td>{escape(row["date"])}</td>'
+        f'<td>{money(row["amount_cents"])}</td><td>{money(row["net_cents"])}</td></tr>'
+        for row in rows
+    )
+    return (
+        '<!doctype html><html lang="ru"><meta charset="utf-8">'
+        '<title>Отчёт о продажах</title><body>'
+        f'<h1>Продажи за {escape(month)}</h1>'
+        f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
+        '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
+        '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+        f'<tbody>{table}</tbody></table></body></html>'
+    )

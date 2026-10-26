@@ -1,0 +1,178 @@
+{
+    "id": "570f4ab4-eea8-4b14-81d3-b60f1616beb6",
+    "task_name": "daily-breakdown",
+    "trial_name": "daily-breakdown__CnNoe3R",
+    "trial_uri": "./runs/interactive-20261025T144215Z-sol-6.1/daily-breakdown__CnNoe3R",
+    "task_id": {
+        "path": "benchmark/daily-breakdown"
+    },
+    "source": "benchmark",
+    "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+    "config": {
+        "task": {
+            "path": "benchmark/daily-breakdown",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "benchmark"
+        },
+        "trial_name": "daily-breakdown__CnNoe3R",
+        "trials_dir": "runs/interactive-20261025T144215Z-sol-6.1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "us.openai.gpt-6.1-sol",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.162.1",
+                "reasoning_effort": "medium",
+                "config": "configs/codex-bedrock.toml"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "us.anthropic.claude-sonnet-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.296",
+                "reasoning_effort": "medium",
+                "max_budget_usd": "5",
+                "max_turns": 60
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2",
+                "CLAUDE_CODE_USE_BEDROCK": "1"
+            },
+            "mcp_servers": [],
+            "user_persona_path": "benchmark/persona.md",
+            "user_prompt_template_path": null,
+            "bridge": {
+                "kind": "acp",
+                "prompt_path": null,
+                "kwargs": {}
+            }
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "88c4ec65-7b6a-43db-b481-592b39728245",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.162.1",
+        "model_info": {
+            "name": "us.openai.gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 54914,
+        "n_cache_tokens": 48055,
+        "n_output_tokens": 630,
+        "cost_usd": 0.02825,
+        "model_usage": {
+            "claude-sonnet-5-5": {
+                "n_input_tokens": 54914,
+                "n_cache_tokens": 48055,
+                "n_output_tokens": 630,
+                "cost_usd": 0.02825
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "acp_target_usage": {
+                "totalTokens": 16939,
+                "inputTokens": 465,
+                "cachedInputTokens": 16370,
+                "outputTokens": 104,
+                "reasoningOutputTokens": 0
+            }
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-10-25T14:53:17.845873Z",
+    "finished_at": "2026-10-25T14:55:33.224046Z",
+    "environment_setup": {
+        "started_at": "2026-10-25T14:53:17.878112Z",
+        "finished_at": "2026-10-25T14:53:22.618689Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-10-25T14:53:44.857801Z",
+        "finished_at": "2026-10-25T14:53:59.902267Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-10-25T14:54:14.071969Z",
+        "finished_at": "2026-10-25T14:55:16.923001Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-25T14:55:23.326984Z",
+        "finished_at": "2026-10-25T14:55:33.224011Z"
+    },
+    "step_results": null
+}

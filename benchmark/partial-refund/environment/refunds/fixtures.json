@@ -1,0 +1,51 @@
+{
+  "primary": {
+    "items": [
+      {
+        "id": "R1",
+        "order_id": "B",
+        "date": "2026-03-03",
+        "amount_cents": 2000
+      }
+    ],
+    "page_size": 10
+  },
+  "full": {
+    "items": [
+      {
+        "id": "R1",
+        "order_id": "B",
+        "date": "2026-03-03",
+        "amount_cents": 5000
+      }
+    ],
+    "page_size": 10
+  },
+  "none": {
+    "items": [],
+    "page_size": 10
+  },
+  "alternate": {
+    "items": [
+      {
+        "id": "R1",
+        "order_id": "D",
+        "date": "2026-03-03",
+        "amount_cents": 1000
+      },
+      {
+        "id": "R2",
+        "order_id": "D",
+        "date": "2026-03-03",
+        "amount_cents": 250
+      },
+      {
+        "id": "R3",
+        "order_id": "X",
+        "date": "2026-03-03",
+        "amount_cents": 7654
+      }
+    ],
+    "page_size": 10
+  }
+}

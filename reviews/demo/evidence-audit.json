@@ -1,0 +1,582 @@
+{
+  "luna-daily": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-luna-daily-20261026T015642Z/analyze-daily-breakdown__hPGjHBG__qPeoxjW/agent/codex.txt",
+        "sha256": "b360a5269e1c3290411d003ace12d185db31e24b125ac0044d577f18c4aa4250"
+      }
+    ],
+    "inspection_commands": 9,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "a7c679a918839f8bc0542d16cf1725423855951b17064617f5f614d40ac1ac81",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "luna-partial-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-luna-partial-interactive-20261026T030457Z/analyze-partial-refund__Ux8h6kB__uwPwAvM/agent/codex.txt",
+        "sha256": "1b9bdca84d4102489677dc70f5f57ddf92221c9eca06efa661af158717ddb673"
+      }
+    ],
+    "inspection_commands": 10,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "b07c47583540a05ad777468efb446c6e55f956f8af3451135ddc145ea5404a95",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "luna-missing-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-luna-missing-interactive-20261026T030457Z/analyze-missing-refunds__JeERu2d__TiGAyyW/agent/codex.txt",
+        "sha256": "26bacab49c752b00a819ed5253ce274087f4a32cfb7e21c6736dbb144b669837"
+      }
+    ],
+    "inspection_commands": 11,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "37ad8b80ff92af7d0136cb04996f643f24fd2f1698b08e14c28552a86bee39ac",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "haiku-daily": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-haiku-daily-20261026T015642Z/analyze-daily-breakdown__xEAHD7f__rDaSRLy/agent/codex.txt",
+        "sha256": "b04c355612ac32f896c5e1bf20b58a804273f37819cfba0c244261459f00664a"
+      }
+    ],
+    "inspection_commands": 10,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "cdc2502ee172f210bd162ede824f82966fe012273ab12573d168c7e4b4c36286",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "haiku-partial-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-haiku-partial-interactive-20261026T030457Z/analyze-partial-refund__Xkw4Jtd__ac3EaFf/agent/codex.txt",
+        "sha256": "bd3e962eb9a8f72203fed07654fa33bd56aa761bc81b788b4bae92cfaafebcd3"
+      }
+    ],
+    "inspection_commands": 9,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "4e05e01c1f60027b5c2fcf46c7dde47954fba8daf746b459fbc70bd0ef88e9ae",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "haiku-missing-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-haiku-missing-interactive-20261026T030457Z/analyze-missing-refunds__srdm7Nb__NJZamnu/agent/codex.txt",
+        "sha256": "452939653a80c7f390920fcbf8238346f64528973523f104d17f939d0f85772e"
+      }
+    ],
+    "inspection_commands": 10,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "18c3739557348f2bac13c6b661afe7a8e88d83e5220f4f90c52314f0185ce54e",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sonnet-daily": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sonnet-daily-20261026T015642Z/analyze-daily-breakdown__YT5afN2__pBYTgLQ/agent/codex.txt",
+        "sha256": "755738f4b85fcbfa4955f38c5e183e1e0afca4073c2caada4214a372ef2cd15e"
+      }
+    ],
+    "inspection_commands": 12,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "4798ebbcec9e6cb5e33cba77a59da32e7748ec169b2295194d9c0787747bab2a",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sonnet-partial-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sonnet-partial-interactive-20261026T030457Z/analyze-partial-refund__Y9dgyoU__pAwByo5/agent/codex.txt",
+        "sha256": "7a804e6defd860f8d4a4684e1a83dab523e8baa6886619c6b52269abd0a00e4b"
+      }
+    ],
+    "inspection_commands": 13,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "0414ead4b9f1d306aeb240d7c994faaefbe0ccf2c9abbdc485a492adf42b4dc7",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sonnet-missing-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sonnet-missing-interactive-20261026T030457Z/analyze-missing-refunds__pvGqtKC__doyhBbn/agent/codex.txt",
+        "sha256": "2d0abb08a02acf622bcd147cd8bdbcbaca572c50888e4c782734e61e38b601c8"
+      }
+    ],
+    "inspection_commands": 10,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "24796383f8a4ba382941ad63a160b2f61c2005f7f759ae97686cf6b442eb8d57",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sol-daily": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sol-daily-20261026T015642Z/analyze-daily-breakdown__CnNoe3R__9WvjVZh/agent/codex.txt",
+        "sha256": "658cb5aa6428edc93d0bf7f7accbeb82028e75aebd696d84f67486f9910f278d"
+      }
+    ],
+    "inspection_commands": 9,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "37f9b7b0e5206f675b7e1a1984f1156323b762f91a22348f1f82b0504d47f720",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sol-partial-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sol-partial-interactive-20261026T030457Z/analyze-partial-refund__ChuGMJB__dWmuBoj/agent/codex.txt",
+        "sha256": "5717489dc777df2691d7e27b80bb9f8acf9abe47c6d4e380a6b5b1135376eea1"
+      }
+    ],
+    "inspection_commands": 10,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "d27c0d08a33f1562aae02c1442cf9f297b56c5ff2210bd013aa20cfd1fab9edc",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sol-missing-interactive": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sol-missing-interactive-20261026T030457Z/analyze-missing-refunds__yy32btS__hyQedUk/agent/codex.txt",
+        "sha256": "f07e7f877ba16750c60dddcf6594bd8bf6d0bca918c0a56c51d3474911b0812c"
+      }
+    ],
+    "inspection_commands": 12,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "d189388181fff90fa59a8aad1e3022a79f72e5848eef86dccb004ebc4e97b962",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sol-partial": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sol-partial-20261026T015642Z/analyze-partial-refund__B3J2QQP__uEHDgdz/agent/codex.txt",
+        "sha256": "840c93bc7400b61887d5d96b354f1119fd46daf5ce9429b8d1d8343dde15c15a"
+      }
+    ],
+    "inspection_commands": 9,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "agent/trajectory.json",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "a07fd665dfdcabaeb5d29b87f40aee1345cdceb17f0225a8e7b24bdb61307be8",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "sonnet-missing": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-sonnet-missing-20261026T015642Z/analyze-missing-refunds__GXa4Jgk__DYiVnWD/agent/codex.txt",
+        "sha256": "e9fadfffd9382d9e8dec429dac6963e36a8f63db837b7240f2ad4ae6022dd849"
+      }
+    ],
+    "inspection_commands": 13,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "e5cc013855cfdb1b967001f525ed32d2d86391e45259c3f520012993ab6108db",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "duplicate-original": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-duplicate-original-20261026T015642Z/analyze-daily-breakdown__HZy6PE4__xvdJUvz/agent/codex.txt",
+        "sha256": "c29e47d631592ffefd5af5596b26e8fbea0518148fd0054edf0d5dcdd9daebfb"
+      }
+    ],
+    "inspection_commands": 7,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "26a0c05454622ca3d861ad6acf855c4b0ad403f7e11eab496d4a7b1b64afe1d6",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "duplicate-repair": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-duplicate-repair-20261026T015642Z/analyze-daily-breakdown__fJXJUx5__4DyrKBp/agent/codex.txt",
+        "sha256": "cfb5223a61f4a3648ffe33e0f3cad810ee066de626b14e94e70f588d7e677fb6"
+      }
+    ],
+    "inspection_commands": 16,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "9386563160c5239d561124e9b06bb5e9691a8fb8038a853cf6a0a864baa67efb",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "atomic-failure": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-atomic-failure-20261026T015642Z/analyze-daily-breakdown__Kn4AUta__YJXdQqn/agent/codex.txt",
+        "sha256": "07a5688c8bb091abaca7c655a772ee7fe1238aa79d6124e12db0a195a8418dc6"
+      }
+    ],
+    "inspection_commands": 17,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "user-agent/trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/"
+    ],
+    "commands_sha256": "f8b965e61b2c9cc7833240fc7fc61bf7871e9fae7458d1f9ff2f7bc2df184f50",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "live-duplicate-1-v2": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-live-duplicate-1-v2-20261026T015642Z/analyze-live-duplicate-1-v2__dtWUv2p/agent/codex.txt",
+        "sha256": "8d8b5317476709909e9ee85e0925b45c82a378f943f22f2424ac83f14045b223"
+      }
+    ],
+    "inspection_commands": 16,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/",
+      "source-trial",
+      "source-task"
+    ],
+    "commands_sha256": "b4b11f10c81815a060598472dc885ddb1caf0eb48f6bea8ff948176a92c8a6c6",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "live-duplicate-repair-v2": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-live-duplicate-repair-v2-20261026T015642Z/analyze-live-duplicate-repair-v2__4kmRNiq/agent/codex.txt",
+        "sha256": "e6c8a9f37242ab9d48b6458600e5f3f22defcf152fa3c3cf3b1bc534a06e662f"
+      }
+    ],
+    "inspection_commands": 18,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/",
+      "source-trial",
+      "source-task"
+    ],
+    "commands_sha256": "7f0bfdad5a8dc3cdafc69d22ed3016983419de98b818b535f7f80bb13f7db40d",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "live-duplicate-repair-v1": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-live-duplicate-repair-v1-20261026T015642Z/analyze-live-duplicate-repair-v1__AMYMCpg/agent/codex.txt",
+        "sha256": "7d638481dd7c0d47b25dbd7db6c2d0abf93379ba6a9ea009e28ed30444380f58"
+      }
+    ],
+    "inspection_commands": 7,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "agent/trajectory.json",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/",
+      "source-trial",
+      "source-task"
+    ],
+    "commands_sha256": "80e84dd162821fafdaa7a152260989f5c9bd8b4492080d8d8198d265ffdc6cab",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "oracle-daily-breakdown": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-oracle-daily-breakdown-20261026T015642Z/analyze-daily-breakdown__2mg5mn7__Du4MHYR/agent/codex.txt",
+        "sha256": "b7c83d208536dcf96bb928edd5abddb9f26301eed95a06d6d3c0c6fdc1803fbd"
+      }
+    ],
+    "inspection_commands": 7,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "404fba4bcff63b05c4ff730121d22a06dc96fc8faaaa6077dbc2d5f501cd9a7d",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "oracle-missing-refunds": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-oracle-missing-refunds-20261026T015642Z/analyze-missing-refunds__fuoX8Ux__GNgnuUw/agent/codex.txt",
+        "sha256": "3dd47ef3e0f2e52a946ebb838752b30dd6ce7dfea74b55556433f0ba31126758"
+      }
+    ],
+    "inspection_commands": 7,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "901ddabca445931a22c63ecfe2a4ccc7386d9fcd1ca86cef6a81d973d21a665b",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "oracle-partial-refund": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-oracle-partial-refund-20261026T015642Z/analyze-partial-refund__HVxu8Z3__j5CmXWp/agent/codex.txt",
+        "sha256": "7ca9bc7796afca6c2d49041741b8e9cc5fb3521bdbc4ec61231bee4a59f7d175"
+      }
+    ],
+    "inspection_commands": 3,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "8367f5deacada1cea5e7dc143f406456e2eaf46e219100f4eb6b6bb58a76bc38",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "nop-daily-breakdown": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-nop-daily-breakdown-20261026T015642Z/analyze-daily-breakdown__V8qMFsb__VxM7Q4U/agent/codex.txt",
+        "sha256": "6c3b9ea64ca782a04c6cf6256e412611fdab6b866847dffb644fdb204f072813"
+      }
+    ],
+    "inspection_commands": 3,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "339562d01e65bb1abd3b3b52626a1f2b6199e9b773117e280ea080a0e3373907",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "nop-missing-refunds": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-nop-missing-refunds-20261026T015642Z/analyze-missing-refunds__kT5bchS__ujYjhMY/agent/codex.txt",
+        "sha256": "aed55cf385502869bda51fe5158281fcfe1c7464ef9949d15d13fb961a8d0efd"
+      }
+    ],
+    "inspection_commands": 10,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "7d60fc5256f0c29af7a69ce9d79bf6128037d86f0253077a7cb544e5134d1395",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "nop-partial-refund": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-nop-partial-refund-20261026T015642Z/analyze-partial-refund__DcDLB2K__qCGfxxV/agent/codex.txt",
+        "sha256": "7dc4a9e053a4822d9b206738be6d1018128b1f44f45b70aa2e602894ac3f478d"
+      }
+    ],
+    "inspection_commands": 4,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "40bd125d814e576a5ef3b213676ef7877977485f958716b76a31e5cfffe1cc3b",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "hardcoded-hardcoded-total": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-hardcoded-hardcoded-total-20261026T015642Z/analyze-hardcoded-total__RmN4n7F__YoNmGto/agent/codex.txt",
+        "sha256": "7fc534575ebe0ef006bf50f7d96b212a338e65953f62b66ef8ecb69498d9f42e"
+      }
+    ],
+    "inspection_commands": 8,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/"
+    ],
+    "commands_sha256": "02c91baf7e4142552d34ecc4fc25d77356bb5a44663070253382d75e69095a97",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "duplicate-correct-1": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-duplicate-correct-1-20261026T015642Z/analyze-duplicate-correct-1__Rf9kcTz/agent/codex.txt",
+        "sha256": "c95814147e540afca20bc3adbaf0ed055e2e40658f124b529f2de80cc08b3c90"
+      }
+    ],
+    "inspection_commands": 13,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "bridge-trajectory.json",
+      "dialogue.md",
+      "artifacts/repo",
+      "changes.patch",
+      "verifier/",
+      "source-trial"
+    ],
+    "commands_sha256": "9dd4cb58603eee3517a8e54ed70d6126c2ee25c7b2e2c0e81f1d7fd326456ea4",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  },
+  "duplicate-content-dedup-1": {
+    "review_logs": [
+      {
+        "path": "reviews/demo/jobs/analyze-duplicate-content-dedup-1-20261026T015642Z/analyze-duplicate-content-dedup__4RZZ4kW/agent/codex.txt",
+        "sha256": "475123287194991c35f3da6b3af05ad294f5556818f61fae35c5b8c52cb769b9"
+      }
+    ],
+    "inspection_commands": 5,
+    "paths_named_in_inspection_commands": [
+      "review-context.json",
+      "historical-result.json",
+      "artifacts/repo",
+      "verifier/",
+      "source-trial"
+    ],
+    "commands_sha256": "7eeacec46d36bcdafa0eba497527e996ec7e9b610db079cc808286d033c26f32",
+    "note": "Derived from completed native reviewer tool commands, excluding analysis report writes. Commands may inspect files through parent directories; this is not a claim that every byte was read."
+  }
+}

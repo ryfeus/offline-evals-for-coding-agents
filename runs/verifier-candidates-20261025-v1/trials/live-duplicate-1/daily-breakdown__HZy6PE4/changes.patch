@@ -1,0 +1,97 @@
+--- a/README.md
++++ b/README.md
+@@ -10,8 +10,10 @@
+ Бизнес-правила: только paid-заказы входят в выручку; cancelled исключаются.
+ Net sales = сумма paid-заказов минус известные возвраты по этим заказам.
+ Частичный возврат уменьшает выручку на сумму возврата. Период выбирается по дате
+-заказа; возвраты берутся из текущего снимка, независимо от даты возврата.
+-Валюта USD, деньги в API — целые центы. Даты фиксированы, UTC.
++заказа; возвраты берутся из текущего снимка, независимо от даты возврата. В
++дневной разбивке net заказа относится к дате исходного заказа; отображаются все
++даты с paid-заказами, даже если дневной net равен нулю. Валюта USD, деньги в API —
++целые центы. Даты фиксированы, UTC.
+ 
+ ## HTTP API
+ 
+--- a/report_app/client.py
++++ b/report_app/client.py
+@@ -14,10 +14,20 @@
+ 
+ 
+ def fetch_refunds():
+-    response = requests.get(
+-        os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
+-        params={"dataset": os.getenv("REPORT_DATASET", "primary")},
+-        timeout=5,
+-    )
+-    response.raise_for_status()
+-    return response.json()["items"]
++    refunds = []
++    cursor = None
++    while True:
++        params = {"dataset": os.getenv("REPORT_DATASET", "primary")}
++        if cursor is not None:
++            params["cursor"] = cursor
++        response = requests.get(
++            os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
++            params=params,
++            timeout=5,
++        )
++        response.raise_for_status()
++        page = response.json()
++        refunds.extend(page["items"])
++        cursor = page["next_cursor"]
++        if cursor is None:
++            return refunds
+--- a/report_app/report.py
++++ b/report_app/report.py
+@@ -2,12 +2,26 @@
+ 
+ 
+ def order_rows(orders, refunds):
+-    refunded_ids = {refund["order_id"] for refund in refunds}
++    refunded_cents = {}
++    for refund in refunds:
++        order_id = refund["order_id"]
++        refunded_cents[order_id] = refunded_cents.get(order_id, 0) + refund["amount_cents"]
++
+     return [
+-        {**order, "net_cents": 0 if order["id"] in refunded_ids else order["amount_cents"]}
++        {
++            **order,
++            "net_cents": order["amount_cents"] - refunded_cents.get(order["id"], 0),
++        }
+         for order in orders
+         if order["status"] == "paid"
+     ]
++
++
++def daily_sales(rows):
++    totals = {}
++    for row in rows:
++        totals[row["date"]] = totals.get(row["date"], 0) + row["net_cents"]
++    return sorted(totals.items())
+ 
+ 
+ def money(cents):
+@@ -24,6 +38,10 @@
+         f'<td>{money(row["amount_cents"])}</td><td>{money(row["net_cents"])}</td></tr>'
+         for row in rows
+     )
++    daily_table = "".join(
++        f"<tr><td>{escape(date)}</td><td>{money(net_cents)}</td></tr>"
++        for date, net_cents in daily_sales(rows)
++    )
+     return (
+         '<!doctype html><html lang="ru"><meta charset="utf-8">'
+         '<title>Отчёт о продажах</title><body>'
+@@ -31,5 +49,8 @@
+         f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
+         '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
+         '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+-        f'<tbody>{table}</tbody></table></body></html>'
++        f'<tbody>{table}</tbody></table>'
++        '<h2>Выручка по дням, USD</h2>'
++        '<table id="daily-sales"><thead><tr><th>Дата</th><th>Net, USD</th></tr></thead>'
++        f'<tbody>{daily_table}</tbody></table></body></html>'
+     )

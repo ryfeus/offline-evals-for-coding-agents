@@ -1,0 +1,22 @@
+{
+  "source_sha256": "a01652bad39f7f21cf0025d1c1b107f09da1a5c1eacc341630cfbda6d3e143b4",
+  "harbor_version": "0.24.0",
+  "task_checksum": "c3bd57b8e75b95ad9af6c528855705b6482cccc0d8da15c99d76b7a1297cffa0",
+  "task": "partial-refund",
+  "agent": {
+    "name": "codex",
+    "version": "0.162.1",
+    "model_info": {
+      "name": "us.openai.gpt-6.1-sol",
+      "provider": "openai"
+    }
+  },
+  "reward": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "exception": null,
+  "note": "Full repository includes untracked files; changes.patch covers tracked files.",
+  "artifact_errors": []
+}

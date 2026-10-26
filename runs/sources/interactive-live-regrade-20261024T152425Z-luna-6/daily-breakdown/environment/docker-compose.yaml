@@ -1,0 +1,26 @@
+services:
+  main:
+    environment:
+      ORDERS_URL: http://orders:8000
+      REFUNDS_URL: http://refunds:8000
+    depends_on:
+      orders:
+        condition: service_healthy
+      refunds:
+        condition: service_healthy
+  orders:
+    build:
+      context: ${CONTEXT_DIR}/orders
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  refunds:
+    build:
+      context: ${CONTEXT_DIR}/refunds
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

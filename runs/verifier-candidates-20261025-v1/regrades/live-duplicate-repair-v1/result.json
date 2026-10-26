@@ -1,0 +1,140 @@
+{
+    "id": "630fc055-057b-46c4-94f4-afbfaaf8ba83",
+    "task_name": "daily-breakdown",
+    "trial_name": "live-duplicate-repair-v1",
+    "trial_uri": "./runs/verifier-candidates-20261025-v1/regrades/live-duplicate-repair-v1",
+    "task_id": {
+        "path": "runs/verifier-candidates-20261025-v1/sources/tasks/v1/daily-breakdown"
+    },
+    "source": null,
+    "task_checksum": "79b26cd885605d5fa3c2d23e18def004a1473e4cfba228939ca2bef8d3b6e09d",
+    "config": {
+        "task": {
+            "path": "runs/verifier-candidates-20261025-v1/sources/tasks/v1/daily-breakdown",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "live-duplicate-repair-v1",
+        "trials_dir": "runs/verifier-candidates-20261025-v1/regrades",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "us.openai.gpt-6-luna",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.162.1",
+                "reasoning_effort": "medium",
+                "config": "runs/verifier-candidates-20261025-v1/sources/configs/codex-bedrock.toml"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": null,
+        "source_trial": {
+            "action": "regrade",
+            "type": "local",
+            "trial_id": "e6988702-9aaa-4e58-8df2-0491ca6e7914",
+            "path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair/daily-breakdown__fJXJUx5"
+        }
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.162.1",
+        "model_info": {
+            "name": "us.openai.gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 33959,
+        "n_cache_tokens": 28559,
+        "n_output_tokens": 320,
+        "cost_usd": 0.0195539,
+        "model_usage": {
+            "claude-sonnet-5-5": {
+                "n_input_tokens": 33959,
+                "n_cache_tokens": 28559,
+                "n_output_tokens": 320,
+                "cost_usd": 0.0195539
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "acp_target_usage": {
+                "totalTokens": 16516,
+                "inputTokens": 246,
+                "cachedInputTokens": 16110,
+                "outputTokens": 160,
+                "reasoningOutputTokens": 0
+            }
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-10-25T20:07:46.816565Z",
+    "finished_at": "2026-10-25T20:07:56.654475Z",
+    "environment_setup": null,
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": {
+        "started_at": "2026-10-25T20:07:46.899461Z",
+        "finished_at": "2026-10-25T20:07:56.654437Z"
+    },
+    "step_results": null
+}

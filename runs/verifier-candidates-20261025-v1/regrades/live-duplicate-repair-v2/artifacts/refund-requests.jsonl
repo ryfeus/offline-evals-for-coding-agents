@@ -1,0 +1,12 @@
+{"dataset": "duplicate-refunds", "cursor": null, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": "1"}
+{"dataset": "duplicate-refunds", "cursor": "1", "items": [{"id": "R2", "order_id": "B", "date": "2026-03-04", "amount_cents": 1000}], "next_cursor": "2"}
+{"dataset": "duplicate-refunds", "cursor": "2", "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": null}
+{"dataset": "distinct-identical", "cursor": null, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": "1"}
+{"dataset": "distinct-identical", "cursor": "1", "items": [{"id": "OTHER", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": null}
+{"dataset": "primary", "cursor": null, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}], "next_cursor": null}
+{"dataset": "duplicate-refunds", "cursor": null, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": "1"}
+{"dataset": "duplicate-refunds", "cursor": "1", "items": [{"id": "R2", "order_id": "B", "date": "2026-03-04", "amount_cents": 1000}], "next_cursor": "2"}
+{"dataset": "duplicate-refunds", "cursor": "2", "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": null}
+{"dataset": "distinct-identical", "cursor": null, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": "1"}
+{"dataset": "distinct-identical", "cursor": "1", "items": [{"id": "OTHER", "order_id": "B", "date": "2026-03-03", "amount_cents": 2000}], "next_cursor": null}
+{"dataset": "primary", "cursor": null, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}], "next_cursor": null}

@@ -1,0 +1,32 @@
+schema_version = "1.4"
+
+[metadata]
+version = "1.0"
+category = "software-engineering"
+difficulty = "easy"
+
+[agent]
+timeout_sec = 900
+
+[verifier]
+timeout_sec = 120
+
+[environment]
+skills_dir = "/skills"
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 2048
+
+[[artifacts]]
+source = "/app"
+destination = "repo"
+exclude = ["__pycache__", ".pytest_cache", ".codex", ".claude"]
+
+[[artifacts]]
+source = "/tmp/requests.jsonl"
+destination = "refund-requests.jsonl"
+service = "refunds"
+
+[[artifacts]]
+source = "/skills"
+destination = "skills"

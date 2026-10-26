@@ -1,0 +1,19 @@
+name: Offline eval demo controls
+on:
+  push:
+  pull_request:
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra tracking
+      - run: uv run --extra tracking python scripts/audit_public.py --release
+      - run: uv run --extra tracking python scripts/check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-controls
+          path: runs/

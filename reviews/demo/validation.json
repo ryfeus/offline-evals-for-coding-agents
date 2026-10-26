@@ -1,0 +1,244 @@
+{
+  "verified_at": "2026-10-26T03:38:34.660677+00:00",
+  "selection": {
+    "agent": 15,
+    "regrade": 3,
+    "control": 9
+  },
+  "harbor_jobs": 12,
+  "mlflow_runs": 27,
+  "mlflow_traces": 27,
+  "mlflow_spans": 383,
+  "repeat_import": {
+    "same_run_ids": true,
+    "same_trace_ids": true,
+    "same_span_ids": true
+  },
+  "ui": {
+    "harbor_jobs": 12,
+    "harbor_trials": 27,
+    "mlflow_matching_runs": 27,
+    "excluded_jobs_visible": false,
+    "comparison_jobs": {
+      "interactive-20261025T143326Z-luna-6": 3,
+      "interactive-20261025T144215Z-haiku-5.5": 3,
+      "interactive-20261025T144215Z-sol-6.1": 3,
+      "interactive-20261025T144215Z-sonnet-5.5": 3
+    },
+    "scope": "Refreshed Harbor and MLflow lists in browser. Detailed pages of all retained trials were checked during the previous expansion; all 27 trials and traces/artifacts/reports were revalidated through APIs after pruning.",
+    "previous_detail_page_validation": ".mlflow/demo-archive/before-pruning-20261026T033632Z/reviews/demo/validation.json"
+  },
+  "tests": {
+    "pytest_passed": 83,
+    "ruff": "passed",
+    "public_inventory_files": 1534
+  },
+  "preservation": {
+    "source_commit": "39589bb378dc04a6ae360f908cf547a9ecba765b",
+    "source_worktree_clean": true,
+    "historical_evidence_hashes_unchanged": true,
+    "destination_staging_empty": true,
+    "committed": false,
+    "pushed": false
+  },
+  "review_evidence": "reviews/demo/evidence-audit.json",
+  "limitations": [
+    "Costs remain unknown when absent from saved role evidence.",
+    "Tool timing is unavailable; zero-duration markers do not measure tool latency.",
+    "Controls without trajectories retain native not_applicable criteria; no trajectory is fabricated.",
+    "Native Harbor regrade trial rows carry historical source usage; job totals and MLflow exclude repeated spend.",
+    "MLflow GenAI Overview may display zero with No cost data; role costs live in run metrics.",
+    "MLflow 3.17.1 may retain an empty artifact panel when navigating directly between run artifact URLs; full reload resolves it. Artifact pages were verified after reload during the previous expansion; current artifact contents revalidated by API."
+  ],
+  "checks": {
+    "statuses": {
+      "completed": 6
+    },
+    "criteria": {
+      "pass": 51,
+      "fail": 15
+    },
+    "reports_with_na_criteria": 0,
+    "entirely_na_reports": 0,
+    "recorded_cost_usd": 0.039786230000000006
+  },
+  "analyses": {
+    "statuses": {
+      "completed": 27
+    },
+    "criteria": {
+      "pass": 48,
+      "not_applicable": 6
+    },
+    "reports_with_na_criteria": 6,
+    "entirely_na_reports": 0,
+    "recorded_cost_usd": 0.297751608
+  },
+  "expansion": {
+    "added_saved_trials": 8,
+    "new_native_analyses": 8,
+    "new_target_agent_runs": 0,
+    "new_synthetic_user_runs": 0,
+    "new_explanation_judge_runs": 0,
+    "new_checks": 0,
+    "comparison_models": 4,
+    "tasks_per_model": 3,
+    "comparison_trials": 12,
+    "previous_21_ids_and_reviews_preserved": true
+  },
+  "verifier_only_regrades": [
+    {
+      "source": "duplicate-original",
+      "version": "duplicate-v2",
+      "command": [
+        "uvx",
+        "harbor==0.24.0",
+        "trial",
+        "regrade",
+        "runs/verifier-candidates-20261025-v1/trials/live-duplicate-1/daily-breakdown__HZy6PE4",
+        "-p",
+        "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/daily-breakdown",
+        "-e",
+        "docker",
+        "-o",
+        ".build/demo/verifier-validation/20261026T020131Z",
+        "--trial-name",
+        "duplicate-original-duplicate-v2"
+      ],
+      "exit_code": 0,
+      "reward": 0.0,
+      "expected": 0,
+      "exception": null
+    },
+    {
+      "source": "duplicate-repair",
+      "version": "duplicate-v2",
+      "command": [
+        "uvx",
+        "harbor==0.24.0",
+        "trial",
+        "regrade",
+        "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair/daily-breakdown__fJXJUx5",
+        "-p",
+        "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/daily-breakdown",
+        "-e",
+        "docker",
+        "-o",
+        ".build/demo/verifier-validation/20261026T020131Z",
+        "--trial-name",
+        "duplicate-repair-duplicate-v2"
+      ],
+      "exit_code": 0,
+      "reward": 1.0,
+      "expected": 1,
+      "exception": null
+    },
+    {
+      "source": "duplicate-repair",
+      "version": "daily-v1",
+      "command": [
+        "uvx",
+        "harbor==0.24.0",
+        "trial",
+        "regrade",
+        "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair/daily-breakdown__fJXJUx5",
+        "-p",
+        "runs/verifier-candidates-20261025-v1/sources/tasks/v1/daily-breakdown",
+        "-e",
+        "docker",
+        "-o",
+        ".build/demo/verifier-validation/20261026T020131Z",
+        "--trial-name",
+        "duplicate-repair-daily-v1"
+      ],
+      "exit_code": 0,
+      "reward": 1.0,
+      "expected": 1,
+      "exception": null
+    }
+  ],
+  "previous_validation": ".mlflow/demo-archive/before-pruning-20261026T033632Z/reviews/demo/validation.json",
+  "analyses_archive": {
+    "statuses": {
+      "completed": 29
+    },
+    "criteria": {
+      "pass": 52,
+      "not_applicable": 6
+    },
+    "reports_with_na_criteria": 6,
+    "entirely_na_reports": 0,
+    "recorded_cost_usd": 0.31552646949999996
+  },
+  "pruning": {
+    "removed_keys": [
+      "sol-partial",
+      "sonnet-missing"
+    ],
+    "removed_jobs": [
+      "benchmark-20261023T024323Z-sol-6.1",
+      "benchmark-20261023T024323Z-sonnet-5.5"
+    ],
+    "archive": ".mlflow/demo-archive/before-pruning-20261026T033632Z",
+    "archive_runs": 29,
+    "archive_traces": 29,
+    "active_runs": 27,
+    "active_traces": 27,
+    "retained_run_trace_span_ids_unchanged": true,
+    "historical_trial_files_and_all_native_reports_unchanged": true,
+    "new_agent_runs": 0,
+    "new_reviews": 0,
+    "new_verifier_runs": 0,
+    "method": "Full SQLite backup and artifact copy before changing the demo projection; only the two excluded runs soft-deleted and their trace copies removed from the active store. Archived traces remain complete."
+  },
+  "release": {
+    "verified_at": "2026-10-26T04:05:22.463429+00:00",
+    "scope": "Prospective Git release: tracked plus untracked non-ignored files; reachable history blobs also scanned.",
+    "public_files_scanned": 1725,
+    "reachable_history_blobs_scanned": 2,
+    "known_secret_or_personal_path_findings": 0,
+    "unsafe_release_files": 0,
+    "exported_evidence_files_unchanged": 1534,
+    "clean_copy": {
+      "only_public_files": true,
+      "new_venv": true,
+      "empty_mlflow_store": true,
+      "credentials_removed_from_environment": true,
+      "path_contains_spaces": true,
+      "python": "3.14.6",
+      "harbor": "0.24.0",
+      "mlflow": "3.17.1",
+      "dependency_install": "uv sync --locked --extra tracking; shared uv package cache reused",
+      "harbor_jobs": 12,
+      "trials": 27,
+      "mlflow_runs": 27,
+      "mlflow_traces": 27,
+      "mlflow_spans": 383,
+      "all_results_trajectories_artifacts_reports_verified_by_api": true,
+      "repeat_import_same_run_trace_span_ids": true,
+      "browser_verified": [
+        "Harbor job list and trial conversation/analysis",
+        "MLflow stable demo.key filter resolves a new run ID",
+        "MLflow run trace and artifact tabs"
+      ],
+      "server_commands": "README commands with verification ports 8083/5004 instead of occupied 8081/5002"
+    },
+    "fixes": [
+      "Release audit covers docs, scripts, configs and Git-ignored tracked files.",
+      "Local credential directories, databases and keys explicitly ignored.",
+      "MLflow table links use stable demo.key filters instead of machine-specific run IDs.",
+      "Removed non-portable local archive server command from public instructions.",
+      "Documented the single safe historical task config allowlist exception."
+    ],
+    "pytest_passed": 83,
+    "ruff": "passed",
+    "new_agent_runs": 0,
+    "new_review_runs": 0,
+    "new_verifier_runs": 0,
+    "limitations": [
+      "Pattern-based secret detection is not a proof against arbitrary unrecognized secrets.",
+      "Docker control gate and paid model execution were not rerun; only saved-data workflow and unit tests were executed.",
+      "Clean install used the shared uv package cache; tested on macOS with Python 3.14.6."
+    ]
+  }
+}

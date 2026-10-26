@@ -1,0 +1,41 @@
+{
+    "id": "6b029b07-e3c7-4075-81b7-2042a28e3065",
+    "started_at": "2026-10-25T07:33:31.129223",
+    "updated_at": "2026-10-25T07:40:54.474021",
+    "finished_at": "2026-10-25T07:40:54.474021",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "codex__us.openai.gpt-6-luna__benchmark": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "daily-breakdown__hPGjHBG",
+                            "missing-refunds__JeERu2d",
+                            "partial-refund__Ux8h6kB"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 165879,
+        "n_cache_tokens": 132571,
+        "n_output_tokens": 1777,
+        "cost_usd": 0.11428810000000002
+    }
+}

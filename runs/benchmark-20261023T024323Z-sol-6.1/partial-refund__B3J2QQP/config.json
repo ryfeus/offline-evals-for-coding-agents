@@ -1,0 +1,24 @@
+{
+    "task": {
+        "path": "benchmark/partial-refund",
+        "source": "benchmark"
+    },
+    "trial_name": "partial-refund__B3J2QQP",
+    "trials_dir": "runs/benchmark-20261023T024323Z-sol-6.1",
+    "agent": {
+        "name": "codex",
+        "model_name": "us.openai.gpt-6.1-sol",
+        "kwargs": {
+            "version": "0.162.1",
+            "reasoning_effort": "medium",
+            "config": "configs/codex-bedrock.toml"
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2"
+        }
+    },
+    "job_id": "2fe25add-d87c-4cb5-b644-723ca4517c27"
+}

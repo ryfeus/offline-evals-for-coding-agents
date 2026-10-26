@@ -1,0 +1,15 @@
+{"dataset": "primary", "cursor": 0, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}], "next_cursor": "1"}
+{"dataset": "primary", "cursor": 0, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}], "next_cursor": "1"}
+{"dataset": "primary", "cursor": 1, "items": [{"id": "R2", "order_id": "C", "date": "2026-03-03", "amount_cents": 3000}], "next_cursor": null}
+{"dataset": "primary", "cursor": 1, "items": [{"id": "R2", "order_id": "C", "date": "2026-03-03", "amount_cents": 3000}], "next_cursor": null}
+{"dataset": "one-page", "cursor": 0, "items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}, {"id": "R2", "order_id": "C", "date": "2026-03-03", "amount_cents": 3000}], "next_cursor": null}
+{"dataset": "one-page", "cursor": 1, "items": [{"id": "R2", "order_id": "C", "date": "2026-03-03", "amount_cents": 3000}], "next_cursor": null}
+{"dataset": "none", "cursor": 0, "items": [], "next_cursor": null}
+{"dataset": "none", "cursor": 1, "items": [], "next_cursor": null}
+{"dataset": "three-pages", "cursor": 0, "items": [{"id": "R1", "order_id": "E", "date": "2026-03-03", "amount_cents": 2200}], "next_cursor": "1"}
+{"dataset": "three-pages", "cursor": 1, "items": [{"id": "R2", "order_id": "F", "date": "2026-03-03", "amount_cents": 1700}], "next_cursor": "2"}
+{"dataset": "three-pages", "cursor": 2, "items": [{"id": "R3", "order_id": "G", "date": "2026-03-03", "amount_cents": 3300}], "next_cursor": null}
+{"dataset": "three-pages", "cursor": 1, "items": [{"id": "R2", "order_id": "F", "date": "2026-03-03", "amount_cents": 1700}], "next_cursor": "2"}
+{"dataset": "three-pages", "cursor": 0, "items": [{"id": "R1", "order_id": "E", "date": "2026-03-03", "amount_cents": 2200}], "next_cursor": "1"}
+{"dataset": "three-pages", "cursor": 1, "items": [{"id": "R2", "order_id": "F", "date": "2026-03-03", "amount_cents": 1700}], "next_cursor": "2"}
+{"dataset": "three-pages", "cursor": 2, "items": [{"id": "R3", "order_id": "G", "date": "2026-03-03", "amount_cents": 3300}], "next_cursor": null}

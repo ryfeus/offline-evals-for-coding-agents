@@ -1,0 +1,5 @@
+model_provider = "amazon-bedrock-runtime"
+web_search = "disabled"
+
+[model_providers.amazon-bedrock-runtime.aws]
+region = "us-west-2"

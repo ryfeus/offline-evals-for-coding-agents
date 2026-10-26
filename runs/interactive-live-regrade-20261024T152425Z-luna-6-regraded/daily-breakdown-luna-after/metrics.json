@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "regrade",
+  "values": {
+    "reward": 0.0,
+    "verifier.duration_s": 10.541137,
+    "pagination_one_page_usd": 160.0,
+    "pagination_many_pages_usd": 170.0,
+    "pagination_equal": 0
+  },
+  "sources": {
+    "reward": {
+      "source": "result.json:verifier_result.rewards.reward"
+    },
+    "verifier.duration_s": {
+      "source": "result.json:verifier"
+    },
+    "pagination_one_page_usd": {
+      "source": "verifier/pagination-invariance.json:totals_cents"
+    },
+    "pagination_many_pages_usd": {
+      "source": "verifier/pagination-invariance.json:totals_cents"
+    },
+    "pagination_equal": {
+      "source": "verifier/pagination-invariance.json:equal"
+    }
+  },
+  "notes": {
+    "agent": "Regrade: source calls and usage are not new work",
+    "judge": "No saved judge result; cost unknown, not zero"
+  },
+  "source_trial_id": "0e3a88ac-c15c-48af-9064-07bf8ba6caef"
+}

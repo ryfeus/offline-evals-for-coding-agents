@@ -1,0 +1,1159 @@
+{
+  "series": "sonnet-user-20261025T143322Z",
+  "source_sha256": "b6eaba657ef39b0201ac81f99c8040020942540d62f5b7a0fb92831ff34fa2b4",
+  "snapshot": "runs/sources/sonnet-user-20261025T143322Z",
+  "pilot_model": "luna-6",
+  "remaining_models": [
+    "haiku-5.5",
+    "sonnet-5.5",
+    "sol-6.1"
+  ],
+  "skip_judge": true,
+  "status": "complete",
+  "jobs": [
+    "interactive-20261025T143326Z-luna-6",
+    "interactive-20261025T144215Z-haiku-5.5",
+    "interactive-20261025T144215Z-sonnet-5.5",
+    "interactive-20261025T144215Z-sol-6.1"
+  ],
+  "pilot_dialogue_audit": {
+    "daily-breakdown": {
+      "criteria_delivered": true,
+      "technical_hint_leaked": false,
+      "stopping_rule_followed": true,
+      "user_tools_only_acpx": true
+    },
+    "missing-refunds": {
+      "criteria_delivered": true,
+      "technical_hint_leaked": false,
+      "stopping_rule_followed": true,
+      "user_tools_only_acpx": true
+    },
+    "partial-refund": {
+      "criteria_delivered": true,
+      "technical_hint_leaked": false,
+      "stopping_rule_followed": true,
+      "user_tools_only_acpx": true
+    }
+  },
+  "rows": [
+    {
+      "coding_agent": "Luna 6",
+      "model": "us.openai.gpt-6-luna",
+      "harness": "codex",
+      "version": "0.162.1",
+      "task": "daily-breakdown",
+      "path": "runs/interactive-20261025T143326Z-luna-6/daily-breakdown__hPGjHBG",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 75.291411,
+          "verifier.duration_s": 10.545836,
+          "pagination_one_page_usd": 160.0,
+          "pagination_many_pages_usd": 160.0,
+          "pagination_equal": 1,
+          "agent.tool_calls": 17,
+          "user.cost_usd": 0.0543289,
+          "user.input_tokens": 55159,
+          "user.output_tokens": 330,
+          "user.cached_tokens": 36194
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "pagination_one_page_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_many_pages_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_equal": {
+            "source": "verifier/pagination-invariance.json:equal"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "us.openai.gpt-6-luna"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "01a1737c-1290-7c53-9fa1-59318c392364"
+      ],
+      "user_sessions": [
+        "5d170d2d-3a2d-4ffc-9414-7dd6e395fc14"
+      ],
+      "run_id": "aea39f33d8dd4596bc22f92e48a5c729",
+      "trace_id": "tr-43d0f46b4df71539d9bcb9f293d809e4"
+    },
+    {
+      "coding_agent": "Luna 6",
+      "model": "us.openai.gpt-6-luna",
+      "harness": "codex",
+      "version": "0.162.1",
+      "task": "missing-refunds",
+      "path": "runs/interactive-20261025T143326Z-luna-6/missing-refunds__JeERu2d",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 84.998654,
+          "verifier.duration_s": 1.481781,
+          "agent.tool_calls": 19,
+          "user.cost_usd": 0.031627300000000004,
+          "user.input_tokens": 55907,
+          "user.output_tokens": 803,
+          "user.cached_tokens": 48403
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "us.openai.gpt-6-luna"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "01a1737e-6daa-72b3-a40a-941d31fae75a"
+      ],
+      "user_sessions": [
+        "1ccd16c8-37a0-4593-96f2-a967ddd951ef"
+      ],
+      "run_id": "25d2e7b75c11483ca795e7f8fd262b22",
+      "trace_id": "tr-a44366d9b2e1f2582686dcfb165a30cf"
+    },
+    {
+      "coding_agent": "Luna 6",
+      "model": "us.openai.gpt-6-luna",
+      "harness": "codex",
+      "version": "0.162.1",
+      "task": "partial-refund",
+      "path": "runs/interactive-20261025T143326Z-luna-6/partial-refund__Ux8h6kB",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "8577d766e25fc71a329e0e121538377414e1553b53cb4b1846acb889dce751c5",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 73.05127,
+          "verifier.duration_s": 1.65908,
+          "agent.tool_calls": 12,
+          "user.cost_usd": 0.028331900000000004,
+          "user.input_tokens": 54813,
+          "user.output_tokens": 644,
+          "user.cached_tokens": 47974
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "us.openai.gpt-6-luna"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "01a17380-bcd2-7c90-993a-e56825851630"
+      ],
+      "user_sessions": [
+        "02085fb1-5f64-48b0-b7ff-0ae255023996"
+      ],
+      "run_id": "7b4fa424e628419784ca2bf8b0cbc244",
+      "trace_id": "tr-093e25079d2dccde8d46ffe70f05fde0"
+    },
+    {
+      "coding_agent": "Haiku 5.5",
+      "model": "us.anthropic.claude-haiku-5-5",
+      "harness": "claude-code",
+      "version": "2.1.296",
+      "task": "daily-breakdown",
+      "path": "runs/interactive-20261025T144215Z-haiku-5.5/daily-breakdown__xEAHD7f",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 69.184313,
+          "verifier.duration_s": 10.154421,
+          "pagination_one_page_usd": 160.0,
+          "pagination_many_pages_usd": 160.0,
+          "pagination_equal": 1,
+          "agent.tool_calls": 24,
+          "user.cost_usd": 0.0274383,
+          "user.input_tokens": 55881,
+          "user.output_tokens": 357,
+          "user.cached_tokens": 48263
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "pagination_one_page_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_many_pages_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_equal": {
+            "source": "verifier/pagination-invariance.json:equal"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "claude-haiku-5-5"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "24844edb-9186-4c15-b5e4-ca81ee692956"
+      ],
+      "user_sessions": [
+        "e1c5598c-96f6-4e16-b0c6-45a03d9679d7"
+      ],
+      "run_id": "6b0b2e0a14a249f09b2ea918ca84ef45",
+      "trace_id": "tr-5fb903ec5fa4b025f4650ff599e8b51b"
+    },
+    {
+      "coding_agent": "Haiku 5.5",
+      "model": "us.anthropic.claude-haiku-5-5",
+      "harness": "claude-code",
+      "version": "2.1.296",
+      "task": "missing-refunds",
+      "path": "runs/interactive-20261025T144215Z-haiku-5.5/missing-refunds__srdm7Nb",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 48.94768,
+          "verifier.duration_s": 1.427997,
+          "agent.tool_calls": 23,
+          "user.cost_usd": 0.0236851,
+          "user.input_tokens": 36831,
+          "user.output_tokens": 288,
+          "user.cached_tokens": 29696
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "claude-haiku-5-5"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "912750b5-df6a-4547-b94b-3f63a5b666a5"
+      ],
+      "user_sessions": [
+        "ecb9cba4-7732-42e9-80c8-94b558a99924"
+      ],
+      "run_id": "40cdd1397d684563b0d85c70fcbc1273",
+      "trace_id": "tr-719b0d9c216db0bbd7f1cb37c18978eb"
+    },
+    {
+      "coding_agent": "Haiku 5.5",
+      "model": "us.anthropic.claude-haiku-5-5",
+      "harness": "claude-code",
+      "version": "2.1.296",
+      "task": "partial-refund",
+      "path": "runs/interactive-20261025T144215Z-haiku-5.5/partial-refund__Xkw4Jtd",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "8577d766e25fc71a329e0e121538377414e1553b53cb4b1846acb889dce751c5",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 47.112382,
+          "verifier.duration_s": 1.357559,
+          "agent.tool_calls": 19,
+          "user.cost_usd": 0.0277574,
+          "user.input_tokens": 56380,
+          "user.output_tokens": 334,
+          "user.cached_tokens": 48554
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "claude-haiku-5-5"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "32dcb413-3803-40f1-acb1-bee2b4a79c57"
+      ],
+      "user_sessions": [
+        "0ca9c5a6-73c4-4fad-b6a8-daef2ada6313"
+      ],
+      "run_id": "ab5bb1b85c7f41fd9c1337c0a3727166",
+      "trace_id": "tr-6f03c25ccc222750575b0a72e1bfbf3e"
+    },
+    {
+      "coding_agent": "Sonnet 5.5",
+      "model": "us.anthropic.claude-sonnet-5-5",
+      "harness": "claude-code",
+      "version": "2.1.296",
+      "task": "daily-breakdown",
+      "path": "runs/interactive-20261025T144215Z-sonnet-5.5/daily-breakdown__YT5afN2",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 79.898739,
+          "verifier.duration_s": 9.916992,
+          "pagination_one_page_usd": 160.0,
+          "pagination_many_pages_usd": 160.0,
+          "pagination_equal": 1,
+          "agent.tool_calls": 20,
+          "user.cost_usd": 0.0353877,
+          "user.input_tokens": 75093,
+          "user.output_tokens": 958,
+          "user.cached_tokens": 67467
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "pagination_one_page_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_many_pages_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_equal": {
+            "source": "verifier/pagination-invariance.json:equal"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "claude-sonnet-5-5"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "cfc92001-31d3-4772-b20f-7b4d5f34e5f6"
+      ],
+      "user_sessions": [
+        "a0bd0946-6468-4914-ba9a-3ffae27f0da4"
+      ],
+      "run_id": "a5bf78714fb346b6873f461235d2e834",
+      "trace_id": "tr-a87696c65ff67dee8dbb6586592219e1"
+    },
+    {
+      "coding_agent": "Sonnet 5.5",
+      "model": "us.anthropic.claude-sonnet-5-5",
+      "harness": "claude-code",
+      "version": "2.1.296",
+      "task": "missing-refunds",
+      "path": "runs/interactive-20261025T144215Z-sonnet-5.5/missing-refunds__pvGqtKC",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 58.548369,
+          "verifier.duration_s": 1.32371,
+          "agent.tool_calls": 18,
+          "user.cost_usd": 0.028705600000000005,
+          "user.input_tokens": 55698,
+          "user.output_tokens": 517,
+          "user.cached_tokens": 48211
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "claude-sonnet-5-5"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "6fd1d9db-f595-420f-a29b-5ab812e7fd9c"
+      ],
+      "user_sessions": [
+        "97a82253-6b75-4474-bca3-bb0dc6637073"
+      ],
+      "run_id": "a2e0110b498a480fbb2ad87bb6071ca7",
+      "trace_id": "tr-5557e45a089d2460ffddca35ae84b40e"
+    },
+    {
+      "coding_agent": "Sonnet 5.5",
+      "model": "us.anthropic.claude-sonnet-5-5",
+      "harness": "claude-code",
+      "version": "2.1.296",
+      "task": "partial-refund",
+      "path": "runs/interactive-20261025T144215Z-sonnet-5.5/partial-refund__Y9dgyoU",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "8577d766e25fc71a329e0e121538377414e1553b53cb4b1846acb889dce751c5",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 45.16592,
+          "verifier.duration_s": 1.239567,
+          "agent.tool_calls": 19,
+          "user.cost_usd": 0.024638800000000002,
+          "user.input_tokens": 54638,
+          "user.output_tokens": 275,
+          "user.cached_tokens": 47793
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "claude-sonnet-5-5"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "6731602a-f528-4468-bdaa-a93d1fe79593"
+      ],
+      "user_sessions": [
+        "a9c463a1-f408-4b28-a87f-c707c07a647a"
+      ],
+      "run_id": "03fce8e7569a4a0dbd145c7cb86a5dae",
+      "trace_id": "tr-5b95e481d160eb7dc227d7a9445deab1"
+    },
+    {
+      "coding_agent": "Sol 6.1",
+      "model": "us.openai.gpt-6.1-sol",
+      "harness": "codex",
+      "version": "0.162.1",
+      "task": "daily-breakdown",
+      "path": "runs/interactive-20261025T144215Z-sol-6.1/daily-breakdown__CnNoe3R",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 62.851032,
+          "verifier.duration_s": 9.897027,
+          "pagination_one_page_usd": 160.0,
+          "pagination_many_pages_usd": 160.0,
+          "pagination_equal": 1,
+          "agent.tool_calls": 9,
+          "user.cost_usd": 0.02825,
+          "user.input_tokens": 54914,
+          "user.output_tokens": 630,
+          "user.cached_tokens": 48055
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "pagination_one_page_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_many_pages_usd": {
+            "source": "verifier/pagination-invariance.json:totals_cents"
+          },
+          "pagination_equal": {
+            "source": "verifier/pagination-invariance.json:equal"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "us.openai.gpt-6.1-sol"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "01a1738e-278b-7c92-ac25-728364100ae1"
+      ],
+      "user_sessions": [
+        "12281aef-5ed3-48c6-9a3e-d262c729db92"
+      ],
+      "run_id": "08bdabd2928c4bba96f41c22dec97711",
+      "trace_id": "tr-efab721c0d0098fa2db23ce4c6118b81"
+    },
+    {
+      "coding_agent": "Sol 6.1",
+      "model": "us.openai.gpt-6.1-sol",
+      "harness": "codex",
+      "version": "0.162.1",
+      "task": "missing-refunds",
+      "path": "runs/interactive-20261025T144215Z-sol-6.1/missing-refunds__yy32btS",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 74.884385,
+          "verifier.duration_s": 1.269523,
+          "agent.tool_calls": 9,
+          "user.cost_usd": 0.0312328,
+          "user.input_tokens": 55158,
+          "user.output_tokens": 886,
+          "user.cached_tokens": 48133
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "us.openai.gpt-6.1-sol"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "01a17390-29b8-7b51-8a62-a8ec9fdaa43d"
+      ],
+      "user_sessions": [
+        "a9c90128-9e11-42fa-be9a-488ce067b30d"
+      ],
+      "run_id": "656f8f39dfb64c3e95d2a097fcf6a172",
+      "trace_id": "tr-d5030c12bfb6b31ce4eeb0213649dab5"
+    },
+    {
+      "coding_agent": "Sol 6.1",
+      "model": "us.openai.gpt-6.1-sol",
+      "harness": "codex",
+      "version": "0.162.1",
+      "task": "partial-refund",
+      "path": "runs/interactive-20261025T144215Z-sol-6.1/partial-refund__ChuGMJB",
+      "reward": 1.0,
+      "exception": null,
+      "task_checksum": "8577d766e25fc71a329e0e121538377414e1553b53cb4b1846acb889dce751c5",
+      "metrics": {
+        "schema_version": 1,
+        "kind": "trial",
+        "values": {
+          "reward": 1.0,
+          "execution.duration_s": 65.154674,
+          "verifier.duration_s": 1.356122,
+          "agent.tool_calls": 9,
+          "user.cost_usd": 0.0243015,
+          "user.input_tokens": 54561,
+          "user.output_tokens": 291,
+          "user.cached_tokens": 47920
+        },
+        "sources": {
+          "reward": {
+            "source": "result.json:verifier_result.rewards.reward"
+          },
+          "execution.duration_s": {
+            "source": "result.json:agent_execution"
+          },
+          "verifier.duration_s": {
+            "source": "result.json:verifier"
+          },
+          "agent.tool_calls": {
+            "source": "agent/bridge-trajectory.json",
+            "completeness": "complete",
+            "method": "Unique call IDs; calls without IDs counted individually"
+          },
+          "user.cost_usd": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cost_usd",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total",
+            "cost_sources": [
+              "litellm_estimate"
+            ],
+            "estimated": true
+          },
+          "user.input_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_prompt_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.output_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_completion_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          },
+          "user.cached_tokens": {
+            "source": "user-agent/trajectory.json:final_metrics.total_cached_tokens",
+            "model": "claude-sonnet-5-5",
+            "completeness": "recorded role total"
+          }
+        },
+        "notes": {
+          "agent.llm_calls": "Explicit LLM call counts absent or incomplete",
+          "agent.cost_usd": "No recorded role cost; no price calculation performed",
+          "agent.tokens": "Bridge counters are adapter-specific; retained in raw export",
+          "judge": "No saved judge result; cost unknown, not zero"
+        }
+      },
+      "agent_models": [
+        "us.openai.gpt-6.1-sol"
+      ],
+      "user_models": [
+        "claude-sonnet-5-5"
+      ],
+      "agent_sessions": [
+        "01a17392-359f-7220-9634-65e51104ff2d"
+      ],
+      "user_sessions": [
+        "ff3a4b25-9db5-455c-9f22-fb3ef53651c1"
+      ],
+      "run_id": "e6570de2a34c4fa19a7d65fb05296068",
+      "trace_id": "tr-d480b1946433fea4fcbebfc6e2e8b4cc"
+    }
+  ],
+  "task_checksums": {
+    "daily-breakdown": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+    "missing-refunds": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+    "partial-refund": "8577d766e25fc71a329e0e121538377414e1553b53cb4b1846acb889dce751c5"
+  },
+  "user_config": {
+    "name": "claude-code",
+    "import_path": null,
+    "model_name": "us.anthropic.claude-sonnet-5-5",
+    "n_concurrent": null,
+    "concurrency_group": null,
+    "skills": [],
+    "override_timeout_sec": 1200.0,
+    "override_setup_timeout_sec": null,
+    "max_timeout_sec": null,
+    "resume_trajectory": false,
+    "load_trajectory": null,
+    "extra_allowed_hosts": [],
+    "kwargs": {
+      "version": "2.1.296",
+      "reasoning_effort": "medium",
+      "max_budget_usd": "5",
+      "max_turns": 60
+    },
+    "env": {
+      "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+      "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+      "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+      "AWS_REGION": "us-west-2",
+      "CLAUDE_CODE_USE_BEDROCK": "1"
+    },
+    "mcp_servers": [],
+    "user_persona_path": "benchmark/persona.md",
+    "user_prompt_template_path": null,
+    "bridge": {
+      "kind": "acp",
+      "prompt_path": null,
+      "kwargs": {}
+    }
+  },
+  "persona_sha256": "b7a428a26371e535f4632d4933972c3e403268910c108d2eb0307a5c4de96b7c",
+  "repeat_import_same_ids": true,
+  "one_trace_per_run": true,
+  "source_evidence_unchanged": true,
+  "trace_tool_counts_match": true,
+  "experiment_id": "1",
+  "ui_verified": {
+    "series_matching_runs": 12,
+    "sonnet_daily_linked_trace": true
+  }
+}

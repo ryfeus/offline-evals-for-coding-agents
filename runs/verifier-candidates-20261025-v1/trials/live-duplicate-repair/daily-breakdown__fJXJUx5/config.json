@@ -1,0 +1,46 @@
+{
+    "task": {
+        "path": "runs/verifier-candidates-20261025-v1/live-inputs/repair-duplicate/daily-breakdown"
+    },
+    "trial_name": "daily-breakdown__fJXJUx5",
+    "trials_dir": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair",
+    "agent": {
+        "name": "codex",
+        "model_name": "us.openai.gpt-6-luna",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "0.162.1",
+            "reasoning_effort": "medium",
+            "config": "runs/verifier-candidates-20261025-v1/sources/configs/codex-bedrock.toml"
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2"
+        }
+    },
+    "user_agent": {
+        "name": "claude-code",
+        "model_name": "us.anthropic.claude-sonnet-5-5",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "2.1.296",
+            "reasoning_effort": "medium",
+            "max_budget_usd": "5",
+            "max_turns": 60
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2",
+            "CLAUDE_CODE_USE_BEDROCK": "1"
+        },
+        "user_persona_path": "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/persona.md",
+        "bridge": {
+            "kind": "acp"
+        }
+    },
+    "job_id": "038a77b5-3668-4cf3-97c5-8b2e2018de0d"
+}

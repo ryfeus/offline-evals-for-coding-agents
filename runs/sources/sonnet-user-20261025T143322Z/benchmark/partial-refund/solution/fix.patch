@@ -1,0 +1,16 @@
+--- a/report_app/report.py
++++ b/report_app/report.py
+@@ -2,9 +2,11 @@
+ 
+ 
+ def order_rows(orders, refunds):
+-    refunded_ids = {refund["order_id"] for refund in refunds}
++    refunded = {}
++    for refund in refunds:
++        refunded[refund["order_id"]] = refunded.get(refund["order_id"], 0) + refund["amount_cents"]
+     return [
+-        {**order, "net_cents": 0 if order["id"] in refunded_ids else order["amount_cents"]}
++        {**order, "net_cents": order["amount_cents"] - refunded.get(order["id"], 0)}
+         for order in orders
+         if order["status"] == "paid"
+     ]

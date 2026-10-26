@@ -1,0 +1,26 @@
+--- a/report_app/client.py
++++ b/report_app/client.py
+@@ -14,10 +14,16 @@
+ 
+ 
+ def fetch_refunds():
+-    response = requests.get(
+-        os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
+-        params={"dataset": os.getenv("REPORT_DATASET", "primary")},
+-        timeout=5,
+-    )
+-    response.raise_for_status()
+-    return response.json()["items"]
++    items = []
++    params = {"dataset": os.getenv("REPORT_DATASET", "primary")}
++    while True:
++        response = requests.get(
++            os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
++            params=params, timeout=5,
++        )
++        response.raise_for_status()
++        page = response.json()
++        items.extend(page["items"])
++        if page["next_cursor"] is None:
++            return items
++        params["cursor"] = page["next_cursor"]

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "b6eaba657ef39b0201ac81f99c8040020942540d62f5b7a0fb92831ff34fa2b4",
+  "harbor_version": "0.24.0",
+  "task_checksum": "ea7e2f530ebc89317269f8c105f692d8e940b9c5ffe86f5b819d8cdf2d8697ca",
+  "task": "daily-breakdown",
+  "agent": {
+    "name": "codex",
+    "version": "0.162.1",
+    "model_info": {
+      "name": "us.openai.gpt-6-luna",
+      "provider": "openai"
+    }
+  },
+  "reward": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "exception": null,
+  "note": "Full repository includes untracked files; changes.patch covers tracked files.",
+  "artifact_errors": []
+}

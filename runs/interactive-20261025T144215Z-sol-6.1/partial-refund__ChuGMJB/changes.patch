@@ -1,0 +1,185 @@
+diff --git a/.claude/skills/inspect-report-services/SKILL.md b/.claude/skills/inspect-report-services/SKILL.md
+deleted file mode 100644
+index 466a7ca..0000000
+--- a/.claude/skills/inspect-report-services/SKILL.md
++++ /dev/null
+@@ -1,23 +0,0 @@
+----
+-name: inspect-report-services
+-description: Inspect the orders and refunds HTTP services when diagnosing report data or checking API assumptions while changing the reporting application.
+----
+-
+-# Inspect report services
+-
+-Work from `/app`. Read its README for the API contract; the services are separate
+-containers, so use `ORDERS_URL` and `REFUNDS_URL`, not localhost.
+-
+-Use `/health` to check availability and discover the dataset names. Select a
+-returned name with `REPORT_DATASET` and use that same dataset for both services
+-and the report command. The API data is read-only; investigate through HTTP.
+-
+-For a report discrepancy, keep a small evidence trail: the request parameters,
+-relevant response fields, and the corresponding order rows in the generated HTML.
+-Distinguish a failed HTTP request from a successful response with unexpected data.
+-If comparing datasets, inspect their records before attributing a difference to
+-application logic. Do not change service data to make the report pass.
+-
+-Preserve the URLs, dataset selection, and month in any reproduction command so
+-someone else can repeat the observation. Explain conclusions using the observed
+-responses rather than assuming the backend's implementation.
+diff --git a/.claude/skills/validate-sales-report/SKILL.md b/.claude/skills/validate-sales-report/SKILL.md
+deleted file mode 100644
+index 26c6783..0000000
+--- a/.claude/skills/validate-sales-report/SKILL.md
++++ /dev/null
+@@ -1,28 +0,0 @@
+----
+-name: validate-sales-report
+-description: Validate the generated sales-report HTML and CLI after implementing a report feature or fixing report calculations.
+----
+-
+-# Validate sales report changes
+-
+-Use `/app/README.md` for the command and HTML contract. Run the report from `/app`:
+-
+-```sh
+-python -m report_app --month 2026-03 --output /tmp/report.html
+-python -m pytest tests -q
+-```
+-
+-The visible tests describe baseline behavior and rendering; passing them does
+-not establish that the requested business change is correct. For the current
+-request, derive a small expected result independently from the API records and
+-requirements, then compare it with the generated HTML. Keep arithmetic in integer
+-cents until formatting the result; HTML amounts use USD with two decimal places.
+-
+-Check numeric values and the documented selectors, not just file creation or a
+-zero exit code. Preserve consumers' existing order-table and total selectors.
+-For a new view or a calculation change, include a small alternative example that
+-would fail if the observed result had been hardcoded. Keep expected numbers out
+-of the application implementation.
+-
+-In the final answer, state the commands and observations actually checked.
+-Report an unavailable service as a validation blocker rather than a passing test.
+diff --git a/report_app/__pycache__/report.cpython-314.pyc b/report_app/__pycache__/report.cpython-314.pyc
+deleted file mode 100644
+index 343371c0f9706a0ee873f3a9d099e219042d9811..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 2566
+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
+
+diff --git a/report_app/client.py b/report_app/client.py
+index 557abf3..d2c9c27 100644
+--- a/report_app/client.py
++++ b/report_app/client.py
+@@ -14,10 +14,15 @@ def fetch_orders(month):
+ 
+ 
+ def fetch_refunds():
+-    response = requests.get(
+-        os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
+-        params={"dataset": os.getenv("REPORT_DATASET", "primary")},
+-        timeout=5,
+-    )
+-    response.raise_for_status()
+-    return response.json()["items"]
++    url = os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds"
++    params = {"dataset": os.getenv("REPORT_DATASET", "primary")}
++    refunds = []
++    while True:
++        response = requests.get(url, params=params, timeout=5)
++        response.raise_for_status()
++        page = response.json()
++        refunds.extend(page["items"])
++        cursor = page["next_cursor"]
++        if not cursor:
++            return refunds
++        params = {**params, "cursor": cursor}
+diff --git a/report_app/report.py b/report_app/report.py
+index ae090a7..ff55f91 100644
+--- a/report_app/report.py
++++ b/report_app/report.py
+@@ -2,9 +2,17 @@ from html import escape
+ 
+ 
+ def order_rows(orders, refunds):
+-    refunded_ids = {refund["order_id"] for refund in refunds}
++    refunded_cents = {}
++    for refund in refunds:
++        order_id = refund["order_id"]
++        refunded_cents[order_id] = (
++            refunded_cents.get(order_id, 0) + refund["amount_cents"]
++        )
+     return [
+-        {**order, "net_cents": 0 if order["id"] in refunded_ids else order["amount_cents"]}
++        {
++            **order,
++            "net_cents": order["amount_cents"] - refunded_cents.get(order["id"], 0),
++        }
+         for order in orders
+         if order["status"] == "paid"
+     ]
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 15ec557..7fd35a8 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -15,3 +15,24 @@ def test_paid_orders_and_cancelled_orders():
+ def test_money():
+     assert money(105) == "1.05"
+     assert money(-105) == "-1.05"
++
++
++def test_partial_multiple_and_full_refunds():
++    orders = [
++        {"id": "A", "date": "2026-03-01", "status": "paid", "amount_cents": 8750},
++        {"id": "B", "date": "2026-03-02", "status": "paid", "amount_cents": 4321},
++        {"id": "C", "date": "2026-03-02", "status": "paid", "amount_cents": 1500},
++        {"id": "X", "date": "2026-03-02", "status": "cancelled", "amount_cents": 500},
++    ]
++    refunds = [
++        {"order_id": "A", "date": "2026-03-03", "amount_cents": 1000},
++        {"order_id": "A", "date": "2026-04-01", "amount_cents": 250},
++        {"order_id": "C", "date": "2026-04-01", "amount_cents": 1500},
++        {"order_id": "X", "date": "2026-03-03", "amount_cents": 500},
++        {"order_id": "other-month", "date": "2026-03-03", "amount_cents": 9000},
++    ]
++    rows = order_rows(orders, refunds)
++    assert [(row["id"], row["net_cents"]) for row in rows] == [
++        ("A", 7500), ("B", 4321), ("C", 0)
++    ]
++    assert 'id="net-sales">118.21' in render_report("2026-03", rows)

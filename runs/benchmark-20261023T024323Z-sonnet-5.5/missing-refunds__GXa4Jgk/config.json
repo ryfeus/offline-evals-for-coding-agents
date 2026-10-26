@@ -1,0 +1,26 @@
+{
+    "task": {
+        "path": "benchmark/missing-refunds",
+        "source": "benchmark"
+    },
+    "trial_name": "missing-refunds__GXa4Jgk",
+    "trials_dir": "runs/benchmark-20261023T024323Z-sonnet-5.5",
+    "agent": {
+        "name": "claude-code",
+        "model_name": "us.anthropic.claude-sonnet-5-5",
+        "kwargs": {
+            "version": "2.1.296",
+            "reasoning_effort": "medium",
+            "max_budget_usd": "5",
+            "max_turns": 60
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2",
+            "CLAUDE_CODE_USE_BEDROCK": "1"
+        }
+    },
+    "job_id": "7e8ab64c-bc0c-4845-8d2d-abd70cef0b7b"
+}

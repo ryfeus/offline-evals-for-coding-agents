@@ -1,0 +1,170 @@
+{
+    "id": "7d8b77f8-7729-4840-ba0b-31e1f93f3148",
+    "task_name": "missing-refunds",
+    "trial_name": "missing-refunds__pvGqtKC",
+    "trial_uri": "./runs/interactive-20261025T144215Z-sonnet-5.5/missing-refunds__pvGqtKC",
+    "task_id": {
+        "path": "benchmark/missing-refunds"
+    },
+    "source": "benchmark",
+    "task_checksum": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+    "config": {
+        "task": {
+            "path": "benchmark/missing-refunds",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "benchmark"
+        },
+        "trial_name": "missing-refunds__pvGqtKC",
+        "trials_dir": "runs/interactive-20261025T144215Z-sonnet-5.5",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "us.anthropic.claude-sonnet-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.296",
+                "reasoning_effort": "medium"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2",
+                "CLAUDE_CODE_USE_BEDROCK": "1"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "us.anthropic.claude-sonnet-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.296",
+                "reasoning_effort": "medium",
+                "max_budget_usd": "5",
+                "max_turns": 60
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2",
+                "CLAUDE_CODE_USE_BEDROCK": "1"
+            },
+            "mcp_servers": [],
+            "user_persona_path": "benchmark/persona.md",
+            "user_prompt_template_path": null,
+            "bridge": {
+                "kind": "acp",
+                "prompt_path": null,
+                "kwargs": {}
+            }
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "e1d6d0f9-6aa8-4569-a677-5344dce4a72c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.296",
+        "model_info": {
+            "name": "us.anthropic.claude-sonnet-5-5",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 55698,
+        "n_cache_tokens": 48211,
+        "n_output_tokens": 517,
+        "cost_usd": 0.028705600000000005,
+        "model_usage": {
+            "claude-sonnet-5-5": {
+                "n_input_tokens": 55698,
+                "n_cache_tokens": 48211,
+                "n_output_tokens": 517,
+                "cost_usd": 0.028705600000000005
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-10-25T14:49:56.311338Z",
+    "finished_at": "2026-10-25T14:51:39.715479Z",
+    "environment_setup": {
+        "started_at": "2026-10-25T14:49:56.315404Z",
+        "finished_at": "2026-10-25T14:50:01.192076Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-10-25T14:50:23.441564Z",
+        "finished_at": "2026-10-25T14:50:23.690578Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-10-25T14:50:34.463836Z",
+        "finished_at": "2026-10-25T14:51:33.012205Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-25T14:51:34.784745Z",
+        "finished_at": "2026-10-25T14:51:36.108455Z"
+    },
+    "step_results": null
+}

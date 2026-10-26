@@ -1,0 +1,13 @@
+{
+    "task": {
+        "path": "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/daily-breakdown"
+    },
+    "trial_name": "duplicate-content-dedup-1",
+    "trials_dir": "runs/verifier-candidates-20261025-v1/regrades",
+    "source_trial": {
+        "action": "regrade",
+        "type": "local",
+        "trial_id": "2569c8b9-be6d-4056-a3f8-e3a26b695f62",
+        "path": "runs/verifier-candidates-20261025-v1/trials/duplicate-content-dedup-seed/daily-breakdown__hc3mTAw"
+    }
+}

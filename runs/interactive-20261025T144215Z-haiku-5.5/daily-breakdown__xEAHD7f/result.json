@@ -1,0 +1,170 @@
+{
+    "id": "3ca0aebf-4050-491a-81c8-f8189c7e5e5d",
+    "task_name": "daily-breakdown",
+    "trial_name": "daily-breakdown__xEAHD7f",
+    "trial_uri": "./runs/interactive-20261025T144215Z-haiku-5.5/daily-breakdown__xEAHD7f",
+    "task_id": {
+        "path": "benchmark/daily-breakdown"
+    },
+    "source": "benchmark",
+    "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+    "config": {
+        "task": {
+            "path": "benchmark/daily-breakdown",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "benchmark"
+        },
+        "trial_name": "daily-breakdown__xEAHD7f",
+        "trials_dir": "runs/interactive-20261025T144215Z-haiku-5.5",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "us.anthropic.claude-haiku-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.296",
+                "reasoning_effort": "medium"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2",
+                "CLAUDE_CODE_USE_BEDROCK": "1"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": {
+            "name": "claude-code",
+            "import_path": null,
+            "model_name": "us.anthropic.claude-sonnet-5-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "2.1.296",
+                "reasoning_effort": "medium",
+                "max_budget_usd": "5",
+                "max_turns": 60
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2",
+                "CLAUDE_CODE_USE_BEDROCK": "1"
+            },
+            "mcp_servers": [],
+            "user_persona_path": "benchmark/persona.md",
+            "user_prompt_template_path": null,
+            "bridge": {
+                "kind": "acp",
+                "prompt_path": null,
+                "kwargs": {}
+            }
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "70f37b97-9ce3-442c-b297-f60f72c7b574",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "claude-code",
+        "version": "2.1.296",
+        "model_info": {
+            "name": "us.anthropic.claude-haiku-5-5",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 55881,
+        "n_cache_tokens": 48263,
+        "n_output_tokens": 357,
+        "cost_usd": 0.0274383,
+        "model_usage": {
+            "claude-sonnet-5-5": {
+                "n_input_tokens": 55881,
+                "n_cache_tokens": 48263,
+                "n_output_tokens": 357,
+                "cost_usd": 0.027438300000000002
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-10-25T14:42:23.651483Z",
+    "finished_at": "2026-10-25T14:44:29.629334Z",
+    "environment_setup": {
+        "started_at": "2026-10-25T14:42:23.730675Z",
+        "finished_at": "2026-10-25T14:42:28.957753Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-10-25T14:42:51.655163Z",
+        "finished_at": "2026-10-25T14:42:52.112359Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-10-25T14:43:03.020677Z",
+        "finished_at": "2026-10-25T14:44:12.204990Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-25T14:44:19.474874Z",
+        "finished_at": "2026-10-25T14:44:29.629295Z"
+    },
+    "step_results": null
+}

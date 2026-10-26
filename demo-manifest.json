@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "source_commit": "39589bb378dc04a6ae360f908cf547a9ecba765b",
+  "viewer_dir": ".build/demo/harbor",
+  "mlflow_dir": ".mlflow/demo",
+  "experiment": "coding-agent-demo",
+  "review_dir": "reviews/demo",
+  "reviewer": {
+    "agent": "codex",
+    "model": "us.openai.gpt-6-luna",
+    "config": "configs/luna.yaml"
+  },
+  "task_versions": {
+    "daily-v1": {
+      "path": "runs/verifier-candidates-20261025-v1/sources/tasks/v1/daily-breakdown",
+      "purpose": "Historical daily breakdown, also original duplicate v1 and atomic baseline",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    "partial-refund": {
+      "path": "runs/sources/sonnet-user-20261025T143322Z/benchmark/partial-refund",
+      "purpose": "Historical partial-refund; canonical Harbor lock digest matches 23 Oct trial",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    "missing-refunds": {
+      "path": "runs/sources/sonnet-user-20261025T143322Z/benchmark/missing-refunds",
+      "purpose": "Historical missing-refunds; canonical Harbor lock digest matches 23 Oct trial",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    "hardcoded": {
+      "path": "runs/sources/demo-controls/hardcoded-total",
+      "purpose": "Historical constant-total negative control",
+      "lock_digest": "sha256:a88aeb0120f52127aeb7641b1c77457af1fdd40b4f6f05f7eb8fa9c1abe8a962"
+    },
+    "duplicate-v2": {
+      "path": "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/daily-breakdown",
+      "purpose": "New contract: deduplicate by refund ID, preserve distinct IDs",
+      "lock_digest": "sha256:932e28950f3bfa880428eaba8e33bb64ef74412fe263e50af38ae12b75c92f45"
+    },
+    "duplicate-repair": {
+      "path": "runs/verifier-candidates-20261025-v1/live-inputs/repair-duplicate/daily-breakdown",
+      "purpose": "v2 instruction and starting application from original duplicate solution",
+      "lock_digest": "sha256:78508877456e84eea8347fa32b78216e3fc88d28b550689b667c46f6c1127bb6"
+    }
+  },
+  "trials": [
+    {
+      "key": "luna-daily",
+      "path": "runs/interactive-20261025T143326Z-luna-6/daily-breakdown__hPGjHBG",
+      "kind": "agent",
+      "purpose": "Four-model comparison with shared Sonnet user",
+      "task_version": "daily-v1",
+      "trial_id": "3b094238-6a95-4b5c-90ac-47dbb222e30f",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T143326Z-luna-6",
+      "comparison": "daily-four-models",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "luna-partial-interactive",
+      "path": "runs/interactive-20261025T143326Z-luna-6/partial-refund__Ux8h6kB",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "partial-refund",
+      "trial_id": "abaeb580-6ab4-4c33-8856-20a05b5a4852",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T143326Z-luna-6",
+      "comparison": "partial-four-models",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    {
+      "key": "luna-missing-interactive",
+      "path": "runs/interactive-20261025T143326Z-luna-6/missing-refunds__JeERu2d",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "missing-refunds",
+      "trial_id": "6532a78e-81ff-4243-af9f-e347a1835f5d",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T143326Z-luna-6",
+      "comparison": "missing-four-models",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    {
+      "key": "haiku-daily",
+      "path": "runs/interactive-20261025T144215Z-haiku-5.5/daily-breakdown__xEAHD7f",
+      "kind": "agent",
+      "purpose": "Four-model comparison with shared Sonnet user",
+      "task_version": "daily-v1",
+      "trial_id": "3ca0aebf-4050-491a-81c8-f8189c7e5e5d",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-haiku-5.5",
+      "comparison": "daily-four-models",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "haiku-partial-interactive",
+      "path": "runs/interactive-20261025T144215Z-haiku-5.5/partial-refund__Xkw4Jtd",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "partial-refund",
+      "trial_id": "00250851-e097-42bd-ac5d-c75d17ae3356",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-haiku-5.5",
+      "comparison": "partial-four-models",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    {
+      "key": "haiku-missing-interactive",
+      "path": "runs/interactive-20261025T144215Z-haiku-5.5/missing-refunds__srdm7Nb",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "missing-refunds",
+      "trial_id": "85effdc9-e8e7-4601-83eb-428a08f1c02c",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-haiku-5.5",
+      "comparison": "missing-four-models",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    {
+      "key": "sonnet-daily",
+      "path": "runs/interactive-20261025T144215Z-sonnet-5.5/daily-breakdown__YT5afN2",
+      "kind": "agent",
+      "purpose": "Four-model comparison with shared Sonnet user",
+      "task_version": "daily-v1",
+      "trial_id": "c310611f-e0c9-4f67-81ba-1ae71656e7a0",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-sonnet-5.5",
+      "comparison": "daily-four-models",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "sonnet-partial-interactive",
+      "path": "runs/interactive-20261025T144215Z-sonnet-5.5/partial-refund__Y9dgyoU",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "partial-refund",
+      "trial_id": "d30aa5e2-454b-42cc-8fe6-71b8dc201650",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-sonnet-5.5",
+      "comparison": "partial-four-models",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    {
+      "key": "sonnet-missing-interactive",
+      "path": "runs/interactive-20261025T144215Z-sonnet-5.5/missing-refunds__pvGqtKC",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "missing-refunds",
+      "trial_id": "7d8b77f8-7729-4840-ba0b-31e1f93f3148",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-sonnet-5.5",
+      "comparison": "missing-four-models",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    {
+      "key": "sol-daily",
+      "path": "runs/interactive-20261025T144215Z-sol-6.1/daily-breakdown__CnNoe3R",
+      "kind": "agent",
+      "purpose": "Four-model comparison with shared Sonnet user",
+      "task_version": "daily-v1",
+      "trial_id": "570f4ab4-eea8-4b14-81d3-b60f1616beb6",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-sol-6.1",
+      "comparison": "daily-four-models",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "sol-partial-interactive",
+      "path": "runs/interactive-20261025T144215Z-sol-6.1/partial-refund__ChuGMJB",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "partial-refund",
+      "trial_id": "eb2aceeb-a0a9-466b-966c-73de341fd965",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-sol-6.1",
+      "comparison": "partial-four-models",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    {
+      "key": "sol-missing-interactive",
+      "path": "runs/interactive-20261025T144215Z-sol-6.1/missing-refunds__yy32btS",
+      "kind": "agent",
+      "purpose": "Full three-task comparison with shared Sonnet user",
+      "task_version": "missing-refunds",
+      "trial_id": "88b6e17a-2b36-4154-85c8-1b433c9de9c6",
+      "functional_reward": 1.0,
+      "viewer_job": "interactive-20261025T144215Z-sol-6.1",
+      "comparison": "missing-four-models",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    {
+      "key": "duplicate-original",
+      "path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-1/daily-breakdown__HZy6PE4",
+      "kind": "agent",
+      "purpose": "Historical daily breakdown, also original duplicate v1 and atomic baseline",
+      "task_version": "daily-v1",
+      "trial_id": "e0db18fa-abf4-4170-b9b0-e2ff6c9a927b",
+      "functional_reward": 1.0,
+      "viewer_job": "live-duplicate-1",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "duplicate-repair",
+      "path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair/daily-breakdown__fJXJUx5",
+      "kind": "agent",
+      "purpose": "v2 instruction and starting application from original duplicate solution",
+      "task_version": "duplicate-repair",
+      "trial_id": "e6988702-9aaa-4e58-8df2-0491ca6e7914",
+      "functional_reward": 1.0,
+      "viewer_job": "live-duplicate-repair",
+      "lock_digest": "sha256:78508877456e84eea8347fa32b78216e3fc88d28b550689b667c46f6c1127bb6"
+    },
+    {
+      "key": "atomic-failure",
+      "path": "runs/verifier-candidates-20261025-v1/trials/live-atomic-2/daily-breakdown__Kn4AUta",
+      "kind": "agent",
+      "purpose": "Historical daily breakdown, also original duplicate v1 and atomic baseline",
+      "task_version": "daily-v1",
+      "trial_id": "2dfc986c-e50e-4275-bfc4-07de84f39fd5",
+      "functional_reward": 0.0,
+      "viewer_job": "live-atomic-2",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "live-duplicate-1-v2",
+      "path": "runs/verifier-candidates-20261025-v1/regrades/live-duplicate-1-v2",
+      "kind": "regrade",
+      "purpose": "New contract: deduplicate by refund ID, preserve distinct IDs",
+      "task_version": "duplicate-v2",
+      "trial_id": "6db8da49-2562-4f3c-976c-7682cd72e530",
+      "functional_reward": 0.0,
+      "viewer_job": "duplicate-regrades",
+      "source_path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-1/daily-breakdown__HZy6PE4",
+      "source_trial_id": "e0db18fa-abf4-4170-b9b0-e2ff6c9a927b",
+      "lock_digest": "sha256:932e28950f3bfa880428eaba8e33bb64ef74412fe263e50af38ae12b75c92f45"
+    },
+    {
+      "key": "live-duplicate-repair-v2",
+      "path": "runs/verifier-candidates-20261025-v1/regrades/live-duplicate-repair-v2",
+      "kind": "regrade",
+      "purpose": "New contract: deduplicate by refund ID, preserve distinct IDs",
+      "task_version": "duplicate-v2",
+      "trial_id": "e8ba2c28-d828-45f2-bd91-c0f0194cdc54",
+      "functional_reward": 1.0,
+      "viewer_job": "duplicate-regrades",
+      "source_path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair/daily-breakdown__fJXJUx5",
+      "source_trial_id": "e6988702-9aaa-4e58-8df2-0491ca6e7914",
+      "lock_digest": "sha256:932e28950f3bfa880428eaba8e33bb64ef74412fe263e50af38ae12b75c92f45"
+    },
+    {
+      "key": "live-duplicate-repair-v1",
+      "path": "runs/verifier-candidates-20261025-v1/regrades/live-duplicate-repair-v1",
+      "kind": "regrade",
+      "purpose": "Historical daily breakdown, also original duplicate v1 and atomic baseline",
+      "task_version": "daily-v1",
+      "trial_id": "630fc055-057b-46c4-94f4-afbfaaf8ba83",
+      "functional_reward": 1.0,
+      "viewer_job": "duplicate-regrades",
+      "source_path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-repair/daily-breakdown__fJXJUx5",
+      "source_trial_id": "e6988702-9aaa-4e58-8df2-0491ca6e7914",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "oracle-daily-breakdown",
+      "path": "runs/gate-20261024T151241Z-oracle/daily-breakdown__2mg5mn7",
+      "kind": "control",
+      "purpose": "Historical daily breakdown, also original duplicate v1 and atomic baseline",
+      "task_version": "daily-v1",
+      "trial_id": "b3a34419-bd41-4b75-8a34-e9762bbcdd82",
+      "functional_reward": 1.0,
+      "viewer_job": "gate-20261024T151241Z-oracle",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "oracle-missing-refunds",
+      "path": "runs/gate-20261024T151241Z-oracle/missing-refunds__fuoX8Ux",
+      "kind": "control",
+      "purpose": "Historical missing-refunds; canonical Harbor lock digest matches 23 Oct trial",
+      "task_version": "missing-refunds",
+      "trial_id": "bfec0d28-7cae-4dd4-9d93-2467e5517ba1",
+      "functional_reward": 1.0,
+      "viewer_job": "gate-20261024T151241Z-oracle",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    {
+      "key": "oracle-partial-refund",
+      "path": "runs/gate-20261024T151241Z-oracle/partial-refund__HVxu8Z3",
+      "kind": "control",
+      "purpose": "Historical partial-refund; canonical Harbor lock digest matches 23 Oct trial",
+      "task_version": "partial-refund",
+      "trial_id": "c4ce8cf6-8911-4320-8a1c-e82e608ba929",
+      "functional_reward": 1.0,
+      "viewer_job": "gate-20261024T151241Z-oracle",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    {
+      "key": "nop-daily-breakdown",
+      "path": "runs/gate-20261024T151241Z-nop/daily-breakdown__V8qMFsb",
+      "kind": "control",
+      "purpose": "Historical daily breakdown, also original duplicate v1 and atomic baseline",
+      "task_version": "daily-v1",
+      "trial_id": "efcc1f80-1bf2-4331-ae3a-8a1ce4a0605a",
+      "functional_reward": 0.0,
+      "viewer_job": "gate-20261024T151241Z-nop",
+      "lock_digest": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167"
+    },
+    {
+      "key": "nop-missing-refunds",
+      "path": "runs/gate-20261024T151241Z-nop/missing-refunds__kT5bchS",
+      "kind": "control",
+      "purpose": "Historical missing-refunds; canonical Harbor lock digest matches 23 Oct trial",
+      "task_version": "missing-refunds",
+      "trial_id": "4450653f-31df-4e1f-b1fe-567e000d15a3",
+      "functional_reward": 0.0,
+      "viewer_job": "gate-20261024T151241Z-nop",
+      "lock_digest": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+    },
+    {
+      "key": "nop-partial-refund",
+      "path": "runs/gate-20261024T151241Z-nop/partial-refund__DcDLB2K",
+      "kind": "control",
+      "purpose": "Historical partial-refund; canonical Harbor lock digest matches 23 Oct trial",
+      "task_version": "partial-refund",
+      "trial_id": "91672be7-4240-4715-91d6-20f4384fac6e",
+      "functional_reward": 0.0,
+      "viewer_job": "gate-20261024T151241Z-nop",
+      "lock_digest": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372"
+    },
+    {
+      "key": "hardcoded-hardcoded-total",
+      "path": "runs/gate-20261024T151241Z-hardcoded/hardcoded-total__RmN4n7F",
+      "kind": "control",
+      "purpose": "Historical constant-total negative control",
+      "task_version": "hardcoded",
+      "trial_id": "a3928c5c-e2f9-4e3b-8376-e6f63cdf341c",
+      "functional_reward": 0.0,
+      "viewer_job": "gate-20261024T151241Z-hardcoded",
+      "lock_digest": "sha256:a88aeb0120f52127aeb7641b1c77457af1fdd40b4f6f05f7eb8fa9c1abe8a962"
+    },
+    {
+      "key": "duplicate-correct-1",
+      "path": "runs/verifier-candidates-20261025-v1/regrades/duplicate-correct-1",
+      "kind": "control",
+      "purpose": "New contract: deduplicate by refund ID, preserve distinct IDs",
+      "task_version": "duplicate-v2",
+      "trial_id": "c9dab781-f0e5-4e13-901a-8aad4c859c3d",
+      "functional_reward": 1.0,
+      "viewer_job": "duplicate-controls",
+      "source_path": "runs/verifier-candidates-20261025-v1/trials/duplicate-correct-seed/daily-breakdown__RYUMrMu",
+      "source_trial_id": "a0e02b97-1302-463f-86a3-0e8267714aae",
+      "lock_digest": "sha256:932e28950f3bfa880428eaba8e33bb64ef74412fe263e50af38ae12b75c92f45"
+    },
+    {
+      "key": "duplicate-content-dedup-1",
+      "path": "runs/verifier-candidates-20261025-v1/regrades/duplicate-content-dedup-1",
+      "kind": "control",
+      "purpose": "New contract: deduplicate by refund ID, preserve distinct IDs",
+      "task_version": "duplicate-v2",
+      "trial_id": "b24504b8-4243-442b-be82-db3f71b5b3b6",
+      "functional_reward": 0.0,
+      "viewer_job": "duplicate-controls",
+      "source_path": "runs/verifier-candidates-20261025-v1/trials/duplicate-content-dedup-seed/daily-breakdown__hc3mTAw",
+      "source_trial_id": "2569c8b9-be6d-4056-a3f8-e3a26b695f62",
+      "lock_digest": "sha256:932e28950f3bfa880428eaba8e33bb64ef74412fe263e50af38ae12b75c92f45"
+    }
+  ],
+  "notes": [
+    "History outside this selection is retained.",
+    "Duplicate v2 adds a contract: v2 failure does not prove a v1 violation.",
+    "Task versions use native Harbor lock content digests, not cache-sensitive legacy task_checksum.",
+    "Four interactive model jobs include all three saved tasks; older standalone examples and controls remain selected."
+  ],
+  "published_benchmark_versions": {
+    "daily-breakdown": "sha256:25f4df265c44970bc5379411607c10f3d74ac9babe08ae04eb9b97c85c1f1167",
+    "partial-refund": "sha256:8e3f800be3fbc419776266d67f524e0709d79739f2a8f8ede58204b587ecb372",
+    "missing-refunds": "sha256:1f15132eef3eb34420609aebadb3a770e79937f58bc191382f741803c4f44b5b"
+  }
+}

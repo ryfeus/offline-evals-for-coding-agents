@@ -1,0 +1,13 @@
+{
+    "task": {
+        "path": "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/daily-breakdown"
+    },
+    "trial_name": "duplicate-correct-1",
+    "trials_dir": "runs/verifier-candidates-20261025-v1/regrades",
+    "source_trial": {
+        "action": "regrade",
+        "type": "local",
+        "trial_id": "a0e02b97-1302-463f-86a3-0e8267714aae",
+        "path": "runs/verifier-candidates-20261025-v1/trials/duplicate-correct-seed/daily-breakdown__RYUMrMu"
+    }
+}

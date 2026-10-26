@@ -1,0 +1,176 @@
+{
+    "id": "0e3a88ac-c15c-48af-9064-07bf8ba6caef",
+    "task_name": "daily-breakdown",
+    "trial_name": "daily-breakdown__giVzSJj",
+    "trial_uri": "./runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj",
+    "task_id": {
+        "path": ".build/live-regrade/daily-breakdown"
+    },
+    "source": null,
+    "task_checksum": "ea7e2f530ebc89317269f8c105f692d8e940b9c5ffe86f5b819d8cdf2d8697ca",
+    "config": {
+        "task": {
+            "path": ".build/live-regrade/daily-breakdown",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "daily-breakdown__giVzSJj",
+        "trials_dir": "runs/interactive-live-regrade-20261024T152425Z-luna-6",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "us.openai.gpt-6-luna",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.162.1",
+                "reasoning_effort": "medium",
+                "config": "configs/codex-bedrock.toml"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "us.openai.gpt-6-luna",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": 1200.0,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.162.1",
+                "reasoning_effort": "medium",
+                "config": "configs/codex-bedrock.toml"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2"
+            },
+            "mcp_servers": [],
+            "user_persona_path": "benchmark/persona.md",
+            "user_prompt_template_path": null,
+            "bridge": {
+                "kind": "acp",
+                "prompt_path": null,
+                "kwargs": {}
+            }
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a2b0d14c-5f50-446e-87e6-c2e009b5264f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.162.1",
+        "model_info": {
+            "name": "us.openai.gpt-6-luna",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 38355,
+        "n_cache_tokens": 28179,
+        "n_output_tokens": 719,
+        "cost_usd": 0.002104399,
+        "model_usage": {
+            "us.openai.gpt-6-luna": {
+                "n_input_tokens": 38355,
+                "n_cache_tokens": 28179,
+                "n_output_tokens": 719,
+                "cost_usd": 0.002104399
+            }
+        },
+        "rollout_details": null,
+        "metadata": {
+            "acp_target_usage": {
+                "totalTokens": 16443,
+                "inputTokens": 801,
+                "cachedInputTokens": 14589,
+                "outputTokens": 1053,
+                "reasoningOutputTokens": 987
+            }
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-10-24T15:24:27.197564Z",
+    "finished_at": "2026-10-24T15:26:26.113935Z",
+    "environment_setup": {
+        "started_at": "2026-10-24T15:24:27.227851Z",
+        "finished_at": "2026-10-24T15:24:32.006324Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-10-24T15:24:50.604056Z",
+        "finished_at": "2026-10-24T15:24:50.938201Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-10-24T15:25:08.676948Z",
+        "finished_at": "2026-10-24T15:26:08.919664Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-24T15:26:15.599603Z",
+        "finished_at": "2026-10-24T15:26:26.113899Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,20 @@
+Skipping image OS validation for hb__0e1e8516d42aa890e764d49509fe893a: docker inspect returned 1
+Running command: apt-get update && apt-get install -y procps
+Command outputs captured
+Running command: set -euo pipefail; if command -v apk &> /dev/null; then  npm install -g @anthropic-ai/claude-code@2.1.296; else  curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.296; fi && echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && export PATH="$HOME/.local/bin:$PATH" && claude --version
+Command outputs captured
+Claude Code is already available at the requested version
+Running command: set -euo pipefail; mkdir -p /logs/agent/sessions; printf '%s' '{"model": "us.anthropic.claude-sonnet-5-5"}' > /logs/agent/sessions/settings.json; _hb_system_node="$(command -v node 2>/dev/null || true)"; _hb_claude="$(command -v claude 2>/dev/null || true)"; if [ -z "$_hb_claude" ] && [ -x "$HOME/.local/bin/claude" ]; then _hb_claude="$HOME/.local/bin/claude"; fi; if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi; _hb_node_major="$(node --version 2>/dev/null | sed "s/^v//" | cut -d. -f1 || true)"; if [ "${_hb_node_major:-0}" -lt 20 ]; then   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash &&   export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm install 22; fi && npm install -g @zed-industries/claude-code-acp@0.16.2 && echo "${_hb_system_node:-none}:$(command -v node):$(command -v claude-code-acp):${_hb_claude:-none}"
+Command outputs captured
+Running command: _hb_tgt="$(readlink -f /usr/local/bin/claude-code-acp 2>/dev/null || echo /usr/local/bin/claude-code-acp)"; _hb_dst="$(readlink -f /usr/local/bin/claude-code-acp 2>/dev/null || echo /usr/local/bin/claude-code-acp)"; if [ "$_hb_tgt" != "$_hb_dst" ]; then rm -f /usr/local/bin/claude-code-acp && printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' /usr/bin/node /usr/local/bin/claude-code-acp > /usr/local/bin/claude-code-acp && chmod 755 /usr/local/bin/claude-code-acp; fi
+Command outputs captured
+Running command: mkdir -p $CLAUDE_CONFIG_DIR/debug $CLAUDE_CONFIG_DIR/projects/-app $CLAUDE_CONFIG_DIR/shell-snapshots $CLAUDE_CONFIG_DIR/statsig $CLAUDE_CONFIG_DIR/todos $CLAUDE_CONFIG_DIR/skills && if [ -d ~/.claude/skills ]; then cp -r ~/.claude/skills/. $CLAUDE_CONFIG_DIR/skills/ 2>/dev/null || true; fi
+Command outputs captured
+Running command: export PATH="$HOME/.local/bin:$PATH"; harbor_claude_code_instruction_48fdc10242194e0496665219424ab036="$HARBOR_CLAUDE_CODE_INSTRUCTION_48FDC10242194E0496665219424AB036"; unset HARBOR_CLAUDE_CODE_INSTRUCTION_48FDC10242194E0496665219424AB036; printf "%s" "$harbor_claude_code_instruction_48fdc10242194e0496665219424ab036" | claude --verbose --output-format=stream-json --max-turns 60 --effort medium --max-budget-usd 5 --permission-mode=bypassPermissions --print 2>&1 | tee /logs/user-agent/claude-code.txt
+Command outputs captured
+Wrote Claude Code trajectory to runs/interactive-20261025T144215Z-sonnet-5.5/daily-breakdown__YT5afN2/user-agent/trajectory.json
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['refunds']
+Skipping image OS validation for hb__0e1e8516d42aa890e764d49509fe893a: docker inspect returned 1

@@ -1,0 +1,8 @@
+# Base settings used by native harbor check/analyze; reviewer selected explicitly by CLI.
+retry:
+  max_retries: 0
+user_agent: null
+n_attempts: 1
+n_concurrent_trials: 1
+# Native review template is 1800 seconds; cap each reviewer at 900 seconds.
+timeout_multiplier: 0.5

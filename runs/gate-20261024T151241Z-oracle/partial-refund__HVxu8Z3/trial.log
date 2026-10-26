@@ -1,0 +1,3 @@
+Skipping image OS validation for hb__73d8878847a554b04c42b63b3f60204e: docker inspect returned 1
+Collecting main service artifacts
+Collecting sidecar artifacts from services: ['refunds']

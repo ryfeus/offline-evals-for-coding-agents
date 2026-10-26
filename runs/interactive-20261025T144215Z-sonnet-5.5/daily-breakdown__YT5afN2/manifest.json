@@ -1,0 +1,22 @@
+{
+  "source_sha256": "b6eaba657ef39b0201ac81f99c8040020942540d62f5b7a0fb92831ff34fa2b4",
+  "harbor_version": "0.24.0",
+  "task_checksum": "6c17ed9eb01b1bda41f3fd40ced8fe8f7c5d756d72052e778acc2d6792224a8d",
+  "task": "daily-breakdown",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.296",
+    "model_info": {
+      "name": "us.anthropic.claude-sonnet-5-5",
+      "provider": null
+    }
+  },
+  "reward": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "exception": null,
+  "note": "Full repository includes untracked files; changes.patch covers tracked files.",
+  "artifact_errors": []
+}

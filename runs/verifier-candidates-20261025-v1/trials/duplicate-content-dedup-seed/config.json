@@ -1,0 +1,10 @@
+{
+    "job_name": "duplicate-content-dedup-seed",
+    "jobs_dir": "runs/verifier-candidates-20261025-v1/trials",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": ".build/verifier-candidates-20261025-v1/controls/duplicate/content-dedup/daily-breakdown"
+        }
+    ]
+}

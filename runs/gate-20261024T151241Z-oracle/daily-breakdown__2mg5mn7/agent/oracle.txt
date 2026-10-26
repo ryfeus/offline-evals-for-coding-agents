@@ -1,0 +1,5 @@
+patching file report_app/report.py
+patching file report_app/report.py
+Hunk #1 succeeded at 26 (offset 2 lines).
+Hunk #2 succeeded at 40 (offset 2 lines).
+patching file report_app/client.py

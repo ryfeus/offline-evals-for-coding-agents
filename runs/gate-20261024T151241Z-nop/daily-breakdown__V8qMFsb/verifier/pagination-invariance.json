@@ -1,0 +1,67 @@
+{
+  "criterion": "pagination-invariance",
+  "datasets": [
+    "pagination-equivalent-one-page",
+    "pagination-equivalent-many-pages"
+  ],
+  "reports": {
+    "pagination-equivalent-one-page": {
+      "total": 14000,
+      "orders": [
+        [
+          "A",
+          "2026-03-01",
+          10000,
+          10000
+        ],
+        [
+          "B",
+          "2026-03-02",
+          5000,
+          0
+        ],
+        [
+          "C",
+          "2026-03-03",
+          4000,
+          4000
+        ]
+      ],
+      "daily": []
+    },
+    "pagination-equivalent-many-pages": {
+      "total": 14000,
+      "orders": [
+        [
+          "A",
+          "2026-03-01",
+          10000,
+          10000
+        ],
+        [
+          "B",
+          "2026-03-02",
+          5000,
+          0
+        ],
+        [
+          "C",
+          "2026-03-03",
+          4000,
+          4000
+        ]
+      ],
+      "daily": []
+    }
+  },
+  "errors": {
+    "pagination-equivalent-one-page": "Expected three order rows and three daily rows\nassert 3 == 0\n +  where 3 = len([['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 0], ['C', '2026-03-03', 4000, 4000]])\n +  and   0 = len([])",
+    "pagination-equivalent-many-pages": "Expected three order rows and three daily rows\nassert 3 == 0\n +  where 3 = len([['A', '2026-03-01', 10000, 10000], ['B', '2026-03-02', 5000, 0], ['C', '2026-03-03', 4000, 4000]])\n +  and   0 = len([])"
+  },
+  "differences": {},
+  "equal": false,
+  "totals_cents": [
+    14000,
+    14000
+  ]
+}

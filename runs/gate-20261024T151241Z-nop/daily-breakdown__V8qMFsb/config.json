@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "benchmark/daily-breakdown",
+        "source": "benchmark"
+    },
+    "trial_name": "daily-breakdown__V8qMFsb",
+    "trials_dir": "runs/gate-20261024T151241Z-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "e7f25bb6-9646-49e2-b8ba-5c6c21d16ecb"
+}

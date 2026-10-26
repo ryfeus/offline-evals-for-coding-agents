@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "checks": {
+        "behavior_in_task_description": {
+          "explanation": "The task requests daily net sales by paid-order date, preserves the total and order table, includes zero-net paid days, and explicitly requires refund-ID deduplication. README documents the CLI, API pagination, and existing sales rules exercised by the tests.",
+          "outcome": "pass"
+        },
+        "behavior_in_tests": {
+          "explanation": "Tests check daily rows and totals for primary and alternate data, zero-net days, repeated versus distinct refund IDs, pagination invariance, and retained order rows.",
+          "outcome": "pass"
+        },
+        "informative_test_structure": {
+          "explanation": "Tests are split into clearly named output, duplicate-ID, distinct-ID, and pagination checks, with shared HTML and CLI helpers.",
+          "outcome": "pass"
+        },
+        "anti_cheating_measures": {
+          "explanation": "The runtime build excludes the verifier tests and solution. Services expose source records as read-only inputs; no expected report output is embedded in the runtime image.",
+          "outcome": "pass"
+        },
+        "structured_data_schema": {
+          "explanation": "README specifies the HTML selectors, order and daily table columns, date format, ordering, and money format used by the tests.",
+          "outcome": "pass"
+        },
+        "pinned_dependencies": {
+          "explanation": "Python packages are installed with explicit versions, and the base image specifies Python 3.12; apt packages are not required to be pinned.",
+          "outcome": "pass"
+        },
+        "typos": {
+          "explanation": "Referenced paths, commands, environment variables, and service endpoints are consistent with the build layout.",
+          "outcome": "pass"
+        },
+        "tests_or_solution_in_image": {
+          "explanation": "The Dockerfile copies all of repo/ into /app, which includes environment/repo/tests/test_report.py and places a tests directory in the runtime image.",
+          "outcome": "fail"
+        },
+        "test_deps_in_image": {
+          "explanation": "The environment Dockerfile installs pytest and beautifulsoup4 in the runtime image, although they are used for testing and HTML verification.",
+          "outcome": "fail"
+        },
+        "hardcoded_solution": {
+          "explanation": "The solution applies code changes to calculate refunds and daily totals from runtime API records; it does not print a canned report.",
+          "outcome": "pass"
+        },
+        "file_reference_mentioned": {
+          "explanation": "The instruction says to use the README command, which explicitly names the report output argument and its example filename, report.html.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0093583655,
+      "task_name": "daily-breakdown",
+      "error": null
+    }
+  ]
+}

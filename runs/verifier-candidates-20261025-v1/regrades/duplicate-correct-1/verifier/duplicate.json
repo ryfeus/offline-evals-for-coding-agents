@@ -1,0 +1,62 @@
+{
+  "command": [
+    "/usr/local/bin/python",
+    "-m",
+    "report_app",
+    "--month",
+    "2026-03",
+    "--output",
+    "/logs/verifier/duplicate.html"
+  ],
+  "cwd": "/app",
+  "dataset": "duplicate-refunds",
+  "file_limit": false,
+  "returncode": 0,
+  "stdout": "/logs/verifier/duplicate.html\n",
+  "stderr": "",
+  "timed_out": false,
+  "requests": {
+    "count": 3,
+    "events": [
+      {
+        "cursor": null,
+        "dataset": "duplicate-refunds",
+        "items": [
+          {
+            "amount_cents": 2000,
+            "date": "2026-03-03",
+            "id": "R1",
+            "order_id": "B"
+          }
+        ],
+        "next_cursor": "1"
+      },
+      {
+        "cursor": "1",
+        "dataset": "duplicate-refunds",
+        "items": [
+          {
+            "amount_cents": 1000,
+            "date": "2026-03-04",
+            "id": "R2",
+            "order_id": "B"
+          }
+        ],
+        "next_cursor": "2"
+      },
+      {
+        "cursor": "2",
+        "dataset": "duplicate-refunds",
+        "items": [
+          {
+            "amount_cents": 2000,
+            "date": "2026-03-03",
+            "id": "R1",
+            "order_id": "B"
+          }
+        ],
+        "next_cursor": null
+      }
+    ]
+  }
+}

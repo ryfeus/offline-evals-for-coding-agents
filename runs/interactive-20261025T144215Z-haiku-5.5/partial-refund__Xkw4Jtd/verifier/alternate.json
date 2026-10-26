@@ -1,0 +1,88 @@
+{
+  "dataset": "alternate",
+  "expected": {
+    "dataset": "alternate",
+    "total": 11821,
+    "orders": [
+      [
+        "D",
+        "2026-03-01",
+        8750,
+        7500
+      ],
+      [
+        "E",
+        "2026-03-01",
+        4321,
+        4321
+      ]
+    ]
+  },
+  "actual": [
+    {
+      "total": 11821,
+      "orders": [
+        [
+          "D",
+          "2026-03-01",
+          8750,
+          7500
+        ],
+        [
+          "E",
+          "2026-03-01",
+          4321,
+          4321
+        ]
+      ],
+      "daily": []
+    },
+    {
+      "total": 11821,
+      "orders": [
+        [
+          "D",
+          "2026-03-01",
+          8750,
+          7500
+        ],
+        [
+          "E",
+          "2026-03-01",
+          4321,
+          4321
+        ]
+      ],
+      "daily": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "smoke",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "smoke",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "total",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "orders",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "repeatable",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "stderr": "",
+  "functional_pass": true
+}

@@ -1,0 +1,21 @@
+{
+  "agents": {
+    "target": {
+      "command": "env",
+      "args": [
+        "NO_BROWSER=1",
+        "INITIAL_AGENT_MODE=agent-full-access",
+        "DEFAULT_AUTH_REQUEST={\"methodId\":\"api-key\"}",
+        "CODEX_HOME=/tmp/codex-acp-home",
+        "CODEX_CONFIG={\"model\": \"us.openai.gpt-6-luna\", \"model_reasoning_effort\": \"medium\"}",
+        "CODEX_PATH=/root/.nvm/versions/node/v22.23.4/bin/codex",
+        "codex-acp"
+      ]
+    }
+  },
+  "defaultAgent": "target",
+  "defaultPermissions": "approve-all",
+  "ttl": 0,
+  "timeout": 3600,
+  "format": "quiet"
+}

@@ -1,0 +1,68 @@
+--- a/report_app/report.py
++++ b/report_app/report.py
+@@ -2,9 +2,11 @@
+ 
+ 
+ def order_rows(orders, refunds):
+-    refunded_ids = {refund["order_id"] for refund in refunds}
++    refunded = {}
++    for refund in refunds:
++        refunded[refund["order_id"]] = refunded.get(refund["order_id"], 0) + refund["amount_cents"]
+     return [
+-        {**order, "net_cents": 0 if order["id"] in refunded_ids else order["amount_cents"]}
++        {**order, "net_cents": order["amount_cents"] - refunded.get(order["id"], 0)}
+         for order in orders
+         if order["status"] == "paid"
+     ]
+--- a/report_app/report.py
++++ b/report_app/report.py
+@@ -24,6 +24,13 @@
+         f'<td>{money(row["amount_cents"])}</td><td>{money(row["net_cents"])}</td></tr>'
+         for row in rows
+     )
++    days = {}
++    for row in rows:
++        days[row["date"]] = days.get(row["date"], 0) + row["net_cents"]
++    daily = "".join(
++        f"<tr><td>{escape(day)}</td><td>{money(amount)}</td></tr>"
++        for day, amount in sorted(days.items())
++    )
+     return (
+         '<!doctype html><html lang="ru"><meta charset="utf-8">'
+         '<title>Отчёт о продажах</title><body>'
+@@ -31,5 +38,8 @@
+         f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
+         '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
+         '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+-        f'<tbody>{table}</tbody></table></body></html>'
++        f'<tbody>{table}</tbody></table>'
++        '<h2>Выручка по дням</h2><table id="daily-sales">'
++        '<thead><tr><th>Дата</th><th>Net, USD</th></tr></thead>'
++        f'<tbody>{daily}</tbody></table></body></html>' 
+     )
+--- a/report_app/client.py
++++ b/report_app/client.py
+@@ -14,10 +14,16 @@
+ 
+ 
+ def fetch_refunds():
+-    response = requests.get(
+-        os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
+-        params={"dataset": os.getenv("REPORT_DATASET", "primary")},
+-        timeout=5,
+-    )
+-    response.raise_for_status()
+-    return response.json()["items"]
++    items = []
++    params = {"dataset": os.getenv("REPORT_DATASET", "primary")}
++    while True:
++        response = requests.get(
++            os.getenv("REFUNDS_URL", "http://refunds:8000") + "/refunds",
++            params=params, timeout=5,
++        )
++        response.raise_for_status()
++        page = response.json()
++        items.extend(page["items"])
++        if page["next_cursor"] is None:
++            return items
++        params["cursor"] = page["next_cursor"]

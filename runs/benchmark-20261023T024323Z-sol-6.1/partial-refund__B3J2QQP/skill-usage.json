@@ -1,0 +1,63 @@
+{
+  "task": "partial-refund",
+  "model": "us.openai.gpt-6.1-sol",
+  "trial": "runs/benchmark-20261023T024323Z-sol-6.1/partial-refund__B3J2QQP",
+  "reward": {
+    "reward": 1.0
+  },
+  "exception": null,
+  "usage": {
+    "n_input_tokens": 91450,
+    "n_cache_tokens": 76125,
+    "n_output_tokens": 3221,
+    "cost_usd": 0.0859397,
+    "model_usage": {
+      "us.openai.gpt-6.1-sol": {
+        "n_input_tokens": 91450,
+        "n_cache_tokens": 76125,
+        "n_output_tokens": 3221,
+        "cost_usd": 0.0859397
+      }
+    },
+    "rollout_details": null,
+    "metadata": null
+  },
+  "trajectory": "runs/benchmark-20261023T024323Z-sol-6.1/partial-refund__B3J2QQP/agent/trajectory.json",
+  "trajectory_sha256": "02cae614aef84d54b60fc4c57b3b2223b7daf07d8cb8e9bd3a0495f3ef2a5862",
+  "skills": {
+    "inspect-report-services": {
+      "status": "read",
+      "artifact": "runs/benchmark-20261023T024323Z-sol-6.1/partial-refund__B3J2QQP/artifacts/skills/inspect-report-services/SKILL.md",
+      "sha256": "28b7aa8b3648f9fc26c35ac216dbdc3ce037143da320dc43d39d98f81619aec4",
+      "evidence": [
+        {
+          "step_id": 7,
+          "tool_call_id": "call_e6db6496fc6f5d938a8ccf5f84f0e29a",
+          "tool": "exec_command",
+          "arguments": {
+            "cmd": "cat /app/README.md /app/.agents/skills/inspect-report-services/SKILL.md /app/.agents/skills/validate-sales-report/SKILL.md",
+            "max_output_tokens": 6000
+          },
+          "complete_skill_body_in_observation": true
+        }
+      ]
+    },
+    "validate-sales-report": {
+      "status": "read",
+      "artifact": "runs/benchmark-20261023T024323Z-sol-6.1/partial-refund__B3J2QQP/artifacts/skills/validate-sales-report/SKILL.md",
+      "sha256": "1349816e9c12606c493500bb0d444458e4e3a5f33488facc27ff0c7ca91e50da",
+      "evidence": [
+        {
+          "step_id": 7,
+          "tool_call_id": "call_e6db6496fc6f5d938a8ccf5f84f0e29a",
+          "tool": "exec_command",
+          "arguments": {
+            "cmd": "cat /app/README.md /app/.agents/skills/inspect-report-services/SKILL.md /app/.agents/skills/validate-sales-report/SKILL.md",
+            "max_output_tokens": 6000
+          },
+          "complete_skill_body_in_observation": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "checks": {
+        "behavior_in_task_description": {
+          "explanation": "The instruction requires daily net sales by order date, preserves the total and order table, includes zero-net paid-order dates, and states refund IDs must be deduplicated while distinct IDs count independently. It points to the README for the command and report contract.",
+          "outcome": "pass"
+        },
+        "behavior_in_tests": {
+          "explanation": "Verifier cases check totals, order and daily rows, zero-net dates, pagination invariance, duplicate refund IDs, and distinct IDs with otherwise identical fields.",
+          "outcome": "pass"
+        },
+        "informative_test_structure": {
+          "explanation": "Tests are separated into output, pagination metamorphic, and candidate behavior checks, with descriptive names and comments explaining their purpose.",
+          "outcome": "pass"
+        },
+        "anti_cheating_measures": {
+          "explanation": "The runtime image receives the application and raw service fixtures, but not the Harbor verifier tests or solution. Fixtures provide input records rather than precomputed report answers.",
+          "outcome": "pass"
+        },
+        "structured_data_schema": {
+          "explanation": "The referenced README documents the HTML selectors, table rows and columns, money format, and daily ordering; the instruction specifies the added daily-report behavior.",
+          "outcome": "pass"
+        },
+        "pinned_dependencies": {
+          "explanation": "All pip-installed packages in the application and service Dockerfiles have explicit versions; apt packages are unpinned, which the criterion allows.",
+          "outcome": "pass"
+        },
+        "typos": {
+          "explanation": "No confusing typos were found in filenames, paths, commands, or variable names; the March 2026 month is consistent across the task and fixtures.",
+          "outcome": "pass"
+        },
+        "tests_or_solution_in_image": {
+          "explanation": "The main Dockerfile uses COPY repo/ /app/, which includes environment/repo/tests/test_report.py in the built image.",
+          "outcome": "fail"
+        },
+        "test_deps_in_image": {
+          "explanation": "The main Dockerfile installs pytest and beautifulsoup4 in the image, and both are used only by tests.",
+          "outcome": "fail"
+        },
+        "hardcoded_solution": {
+          "explanation": "The solution applies code changes to fetch and calculate report data and render the report; it does not print or copy a final report answer.",
+          "outcome": "pass"
+        },
+        "file_reference_mentioned": {
+          "explanation": "The instruction directs the agent to use the README command, which names the generated file as report.html via --output report.html.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0078211925,
+      "task_name": "daily-breakdown",
+      "error": null
+    }
+  ]
+}

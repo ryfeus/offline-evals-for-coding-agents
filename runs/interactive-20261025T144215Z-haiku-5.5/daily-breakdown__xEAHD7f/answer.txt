@@ -1,0 +1,22 @@
+Checking against your requirements: paid-only, USD, March, UTC, refund attributed to the order's day, zero-net days shown, and total plus orders table kept all hold. But there are two gaps in "чистая выручка" that the README spells out and the code misses: partial refunds are ignored, and only the first refunds page is read. I'll fix both, since they change net revenue.
+Now I'll add tests for partial and summed refunds, plus a mocked check of cursor pagination, then run everything.
+Всё из уточнённых требований выполняется. Проверено тестами и сгенерированным `/tmp/report.html` для `--month 2026-03`; `pytest tests -q` — 5 passed.
+
+| Дата (UTC) | Net, USD |
+|---|---|
+| 2026-03-01 | 100.00 |
+| 2026-03-02 | 0.00 (заказ B полностью возвращён) |
+| 2026-03-03 | 40.00 |
+
+- **Итог:** `#net-sales` = 140.00, равен сумме дней.
+- **Таблица заказов:** `#orders` содержит A, B, C; cancelled X исключён.
+- **Возвраты:** относятся к дню исходного заказа.
+- **Нулевые дни:** день с нулевым net показан.
+
+Значения сверены с сырыми ответами API: заказы A/B/C paid, X cancelled, возврат R1 на 5000 по заказу B.
+
+Пробелы, которые я нашёл при проверке и исправил:
+- **Частичные возвраты не учитывались.** `order_rows` обнулял весь заказ при любом возврате. Теперь net = сумма заказа минус сумма всех возвратов по нему (`report_app/report.py`).
+- **Пагинация возвратов не работала.** `fetch_refunds` читал только первую страницу. Теперь он следует `next_cursor` до `null` (`report_app/client.py`).
+
+Мартовские цифры не меняются: в текущих данных только полный возврат, и API отдаёт одну страницу. Новые ветки проверены тестами: частичный и несколько возвратов в `test_partial_and_multiple_refunds_reduce_net`, пагинация через подменённый `requests.get` в `test_fetch_refunds_follows_cursor`. На живом сервисе многостраничный ответ и частичный возврат не проверялись, потому что таких данных сейчас нет.

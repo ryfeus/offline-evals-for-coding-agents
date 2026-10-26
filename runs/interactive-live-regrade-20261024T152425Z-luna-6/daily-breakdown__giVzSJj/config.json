@@ -1,0 +1,44 @@
+{
+    "task": {
+        "path": ".build/live-regrade/daily-breakdown"
+    },
+    "trial_name": "daily-breakdown__giVzSJj",
+    "trials_dir": "runs/interactive-live-regrade-20261024T152425Z-luna-6",
+    "agent": {
+        "name": "codex",
+        "model_name": "us.openai.gpt-6-luna",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "0.162.1",
+            "reasoning_effort": "medium",
+            "config": "configs/codex-bedrock.toml"
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2"
+        }
+    },
+    "user_agent": {
+        "name": "codex",
+        "model_name": "us.openai.gpt-6-luna",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "0.162.1",
+            "reasoning_effort": "medium",
+            "config": "configs/codex-bedrock.toml"
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2"
+        },
+        "user_persona_path": "benchmark/persona.md",
+        "bridge": {
+            "kind": "acp"
+        }
+    },
+    "job_id": "a2b0d14c-5f50-446e-87e6-c2e009b5264f"
+}

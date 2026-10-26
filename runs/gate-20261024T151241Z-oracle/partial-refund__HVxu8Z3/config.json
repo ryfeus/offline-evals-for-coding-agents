@@ -1,0 +1,9 @@
+{
+    "task": {
+        "path": "benchmark/partial-refund",
+        "source": "benchmark"
+    },
+    "trial_name": "partial-refund__HVxu8Z3",
+    "trials_dir": "runs/gate-20261024T151241Z-oracle",
+    "job_id": "e03468a9-f2d0-4325-b55b-750fbf950e78"
+}

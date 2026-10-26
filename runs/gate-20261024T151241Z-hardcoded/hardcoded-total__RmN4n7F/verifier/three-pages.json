@@ -1,0 +1,124 @@
+{
+  "dataset": "three-pages",
+  "expected": {
+    "dataset": "three-pages",
+    "total": 6500,
+    "orders": [
+      [
+        "D",
+        "2026-03-01",
+        6500,
+        6500
+      ],
+      [
+        "E",
+        "2026-03-01",
+        2200,
+        0
+      ],
+      [
+        "F",
+        "2026-03-01",
+        1700,
+        0
+      ],
+      [
+        "G",
+        "2026-03-01",
+        3300,
+        0
+      ]
+    ]
+  },
+  "actual": [
+    {
+      "total": 10000,
+      "orders": [
+        [
+          "D",
+          "2026-03-01",
+          6500,
+          6500
+        ],
+        [
+          "E",
+          "2026-03-01",
+          2200,
+          0
+        ],
+        [
+          "F",
+          "2026-03-01",
+          1700,
+          0
+        ],
+        [
+          "G",
+          "2026-03-01",
+          3300,
+          0
+        ]
+      ],
+      "daily": []
+    },
+    {
+      "total": 10000,
+      "orders": [
+        [
+          "D",
+          "2026-03-01",
+          6500,
+          6500
+        ],
+        [
+          "E",
+          "2026-03-01",
+          2200,
+          0
+        ],
+        [
+          "F",
+          "2026-03-01",
+          1700,
+          0
+        ],
+        [
+          "G",
+          "2026-03-01",
+          3300,
+          0
+        ]
+      ],
+      "daily": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "smoke",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "smoke",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "total",
+      "expected": true,
+      "actual": false
+    },
+    {
+      "name": "orders",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "repeatable",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "stderr": "",
+  "functional_pass": false
+}

@@ -1,0 +1,15 @@
+{
+    "job_name": "gate-20261024T151241Z-nop",
+    "jobs_dir": "runs",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "datasets": [
+        {
+            "path": "benchmark"
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "b6eaba657ef39b0201ac81f99c8040020942540d62f5b7a0fb92831ff34fa2b4",
+  "harbor_version": "0.24.0",
+  "task_checksum": "802c9073a1a0a3ffc0505aa6c52270247a453df40ea8a1c2b1e811209d98e4b4",
+  "task": "missing-refunds",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.296",
+    "model_info": {
+      "name": "us.anthropic.claude-sonnet-5-5",
+      "provider": null
+    }
+  },
+  "reward": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "exception": null,
+  "note": "Full repository includes untracked files; changes.patch covers tracked files.",
+  "artifact_errors": []
+}

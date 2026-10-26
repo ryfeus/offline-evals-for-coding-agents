@@ -1,0 +1,10 @@
+{
+    "job_name": "gate-20261024T151241Z-oracle",
+    "jobs_dir": "runs",
+    "n_concurrent_trials": 1,
+    "datasets": [
+        {
+            "path": "benchmark"
+        }
+    ]
+}

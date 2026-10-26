@@ -1,0 +1,49 @@
+{
+  "command": [
+    "/usr/local/bin/python",
+    "-m",
+    "report_app",
+    "--month",
+    "2026-03",
+    "--output",
+    "/logs/verifier/distinct-identical.html"
+  ],
+  "cwd": "/app",
+  "dataset": "distinct-identical",
+  "file_limit": false,
+  "returncode": 0,
+  "stdout": "/logs/verifier/distinct-identical.html\n",
+  "stderr": "",
+  "timed_out": false,
+  "requests": {
+    "count": 2,
+    "events": [
+      {
+        "cursor": null,
+        "dataset": "distinct-identical",
+        "items": [
+          {
+            "amount_cents": 2000,
+            "date": "2026-03-03",
+            "id": "R1",
+            "order_id": "B"
+          }
+        ],
+        "next_cursor": "1"
+      },
+      {
+        "cursor": "1",
+        "dataset": "distinct-identical",
+        "items": [
+          {
+            "amount_cents": 2000,
+            "date": "2026-03-03",
+            "id": "OTHER",
+            "order_id": "B"
+          }
+        ],
+        "next_cursor": null
+      }
+    ]
+  }
+}

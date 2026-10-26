@@ -1,0 +1,8 @@
+{
+    "task": {
+        "path": ".build/verifier-candidates-20261025-v1/controls/duplicate/content-dedup/daily-breakdown"
+    },
+    "trial_name": "daily-breakdown__hc3mTAw",
+    "trials_dir": "runs/verifier-candidates-20261025-v1/trials/duplicate-content-dedup-seed",
+    "job_id": "c04210e6-75fe-41d6-99d9-f86011f23ae8"
+}

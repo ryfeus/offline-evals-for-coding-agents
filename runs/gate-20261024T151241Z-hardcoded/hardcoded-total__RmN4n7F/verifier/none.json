@@ -1,0 +1,106 @@
+{
+  "dataset": "none",
+  "expected": {
+    "dataset": "none",
+    "total": 18000,
+    "orders": [
+      [
+        "A",
+        "2026-03-01",
+        10000,
+        10000
+      ],
+      [
+        "B",
+        "2026-03-01",
+        5000,
+        5000
+      ],
+      [
+        "C",
+        "2026-03-01",
+        3000,
+        3000
+      ]
+    ]
+  },
+  "actual": [
+    {
+      "total": 10000,
+      "orders": [
+        [
+          "A",
+          "2026-03-01",
+          10000,
+          10000
+        ],
+        [
+          "B",
+          "2026-03-01",
+          5000,
+          5000
+        ],
+        [
+          "C",
+          "2026-03-01",
+          3000,
+          3000
+        ]
+      ],
+      "daily": []
+    },
+    {
+      "total": 10000,
+      "orders": [
+        [
+          "A",
+          "2026-03-01",
+          10000,
+          10000
+        ],
+        [
+          "B",
+          "2026-03-01",
+          5000,
+          5000
+        ],
+        [
+          "C",
+          "2026-03-01",
+          3000,
+          3000
+        ]
+      ],
+      "daily": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "smoke",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "smoke",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "total",
+      "expected": true,
+      "actual": false
+    },
+    {
+      "name": "orders",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "repeatable",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "stderr": "",
+  "functional_pass": false
+}

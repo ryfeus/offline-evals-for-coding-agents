@@ -1,0 +1,82 @@
+{
+  "primary": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "full": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "none": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "alternate": [
+    {
+      "id": "D",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 8750
+    },
+    {
+      "id": "E",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 4321
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 7654
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+    "task": {
+        "path": "benchmark/missing-refunds",
+        "source": "benchmark"
+    },
+    "trial_name": "missing-refunds__srdm7Nb",
+    "trials_dir": "runs/interactive-20261025T144215Z-haiku-5.5",
+    "agent": {
+        "name": "claude-code",
+        "model_name": "us.anthropic.claude-haiku-5-5",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "2.1.296",
+            "reasoning_effort": "medium"
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2",
+            "CLAUDE_CODE_USE_BEDROCK": "1"
+        }
+    },
+    "user_agent": {
+        "name": "claude-code",
+        "model_name": "us.anthropic.claude-sonnet-5-5",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "2.1.296",
+            "reasoning_effort": "medium",
+            "max_budget_usd": "5",
+            "max_turns": 60
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2",
+            "CLAUDE_CODE_USE_BEDROCK": "1"
+        },
+        "user_persona_path": "benchmark/persona.md",
+        "bridge": {
+            "kind": "acp"
+        }
+    },
+    "job_id": "70f37b97-9ce3-442c-b297-f60f72c7b574"
+}

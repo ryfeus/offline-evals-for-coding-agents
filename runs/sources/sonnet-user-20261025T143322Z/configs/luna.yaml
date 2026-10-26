@@ -1,0 +1,20 @@
+# Run from the repository root: uvx harbor==0.24.0 run -p benchmark -c configs/luna.yaml
+n_attempts: 1
+n_concurrent_trials: 1
+retry:
+  max_retries: 0
+environment:
+  type: docker
+agents:
+- name: codex
+  model_name: us.openai.gpt-6-luna
+  env:
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+    AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN}
+    AWS_REGION: us-west-2
+  kwargs:
+    version: 0.162.1
+    reasoning_effort: medium
+    config: configs/codex-bedrock.toml
+jobs_dir: runs

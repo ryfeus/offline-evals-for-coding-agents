@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "checks": {
+        "behavior_in_task_description": {
+          "explanation": "The instruction describes partial, full, and absent refunds, but the tests also require specific rendered order fields, totals, dataset selection, and repeatable output; those details appear only in the README or tests, not instruction.md.",
+          "outcome": "fail"
+        },
+        "behavior_in_tests": {
+          "explanation": "The parametrized cases exercise partial refunds, full refunds, and no refunds, and check the resulting totals and order rows produced by the required report command.",
+          "outcome": "pass"
+        },
+        "informative_test_structure": {
+          "explanation": "The black-box tests are organized around named datasets, with report parsing factored into a helper and checks labeled for totals, rows, and repeatability.",
+          "outcome": "pass"
+        },
+        "anti_cheating_measures": {
+          "explanation": "The grader tests and solution are outside the runtime image. Service fixtures provide inputs, and the alternate dataset helps detect hardcoded output.",
+          "outcome": "pass"
+        },
+        "structured_data_schema": {
+          "explanation": "The README documents the service response shapes and the HTML report selectors, row columns, date format, and currency formatting used by the checks.",
+          "outcome": "pass"
+        },
+        "pinned_dependencies": {
+          "explanation": "Python packages installed with pip have explicit versions, including requests, pytest, BeautifulSoup, and Flask; apt packages are not required to be pinned.",
+          "outcome": "pass"
+        },
+        "typos": {
+          "explanation": "The reviewed paths, commands, environment variables, service names, and application identifiers are consistent and contain no apparent typos.",
+          "outcome": "pass"
+        },
+        "tests_or_solution_in_image": {
+          "explanation": "The main image copies environment/repo and skills only; task-level tests and solution files are not copied into the runtime image.",
+          "outcome": "pass"
+        },
+        "test_deps_in_image": {
+          "explanation": "The main Dockerfile installs pytest and beautifulsoup4, which are used by the test suite, so test-only dependencies are baked into the image.",
+          "outcome": "fail"
+        },
+        "hardcoded_solution": {
+          "explanation": "The solution aggregates refund cents by order and subtracts that amount from each paid order, rather than printing fixed expected values.",
+          "outcome": "pass"
+        },
+        "file_reference_mentioned": {
+          "explanation": "The instruction directs the agent to create the result using the README command, which names the output file argument as report.html.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": 0.0048655750000000005,
+      "task_name": "partial-refund",
+      "error": null
+    }
+  ]
+}

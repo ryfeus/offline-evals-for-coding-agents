@@ -1,0 +1,29 @@
+{
+    "task": {
+        "path": "runs/verifier-candidates-20261025-v1/sources/tasks/duplicate/daily-breakdown"
+    },
+    "trial_name": "live-duplicate-1-v2",
+    "trials_dir": "runs/verifier-candidates-20261025-v1/regrades",
+    "agent": {
+        "name": "codex",
+        "model_name": "us.openai.gpt-6-luna",
+        "override_timeout_sec": 1200.0,
+        "kwargs": {
+            "version": "0.162.1",
+            "reasoning_effort": "medium",
+            "config": "runs/verifier-candidates-20261025-v1/sources/configs/codex-bedrock.toml"
+        },
+        "env": {
+            "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+            "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+            "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+            "AWS_REGION": "us-west-2"
+        }
+    },
+    "source_trial": {
+        "action": "regrade",
+        "type": "local",
+        "trial_id": "e0db18fa-abf4-4170-b9b0-e2ff6c9a927b",
+        "path": "runs/verifier-candidates-20261025-v1/trials/live-duplicate-1/daily-breakdown__HZy6PE4"
+    }
+}

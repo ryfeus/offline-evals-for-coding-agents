@@ -1,0 +1,160 @@
+{
+  "primary": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-02",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-03",
+      "status": "paid",
+      "amount_cents": 4000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-03",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "alternate": [
+    {
+      "id": "D",
+      "date": "2026-03-05",
+      "status": "paid",
+      "amount_cents": 2750
+    },
+    {
+      "id": "E",
+      "date": "2026-03-07",
+      "status": "paid",
+      "amount_cents": 8100
+    },
+    {
+      "id": "F",
+      "date": "2026-03-08",
+      "status": "paid",
+      "amount_cents": 1234
+    },
+    {
+      "id": "X",
+      "date": "2026-03-06",
+      "status": "cancelled",
+      "amount_cents": 20000
+    },
+    {
+      "id": "Y",
+      "date": "2026-04-01",
+      "status": "paid",
+      "amount_cents": 99999
+    }
+  ],
+  "pagination-equivalent-one-page": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-02",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-03",
+      "status": "paid",
+      "amount_cents": 4000
+    }
+  ],
+  "pagination-equivalent-many-pages": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-02",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-03",
+      "status": "paid",
+      "amount_cents": 4000
+    }
+  ],
+  "unique-refunds": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-02",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-03",
+      "status": "paid",
+      "amount_cents": 4000
+    }
+  ],
+  "duplicate-refunds": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-02",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-03",
+      "status": "paid",
+      "amount_cents": 4000
+    }
+  ],
+  "distinct-identical": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-02",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-03",
+      "status": "paid",
+      "amount_cents": 4000
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+    "task": {
+        "path": ".build/verifier-candidates-20261025-v1/controls/duplicate/correct/daily-breakdown"
+    },
+    "trial_name": "daily-breakdown__RYUMrMu",
+    "trials_dir": "runs/verifier-candidates-20261025-v1/trials/duplicate-correct-seed",
+    "job_id": "2882b683-1740-48b4-9e53-1fba68d69250"
+}

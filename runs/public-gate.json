@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "source_sha256": "b6eaba657ef39b0201ac81f99c8040020942540d62f5b7a0fb92831ff34fa2b4",
+  "jobs": {
+    "oracle": "gate-20261024T151241Z-oracle",
+    "nop": "gate-20261024T151241Z-nop",
+    "hardcoded": "gate-20261024T151241Z-hardcoded"
+  }
+}

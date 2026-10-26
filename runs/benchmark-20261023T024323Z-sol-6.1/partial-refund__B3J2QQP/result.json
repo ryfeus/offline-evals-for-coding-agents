@@ -1,0 +1,136 @@
+{
+    "id": "81d8e19f-77f4-40a0-b670-43d4be9d7a35",
+    "task_name": "partial-refund",
+    "trial_name": "partial-refund__B3J2QQP",
+    "trial_uri": "./runs/benchmark-20261023T024323Z-sol-6.1/partial-refund__B3J2QQP",
+    "task_id": {
+        "path": "benchmark/partial-refund"
+    },
+    "source": "benchmark",
+    "task_checksum": "c3bd57b8e75b95ad9af6c528855705b6482cccc0d8da15c99d76b7a1297cffa0",
+    "config": {
+        "task": {
+            "path": "benchmark/partial-refund",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "benchmark"
+        },
+        "trial_name": "partial-refund__B3J2QQP",
+        "trials_dir": "runs/benchmark-20261023T024323Z-sol-6.1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "us.openai.gpt-6.1-sol",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "0.162.1",
+                "reasoning_effort": "medium",
+                "config": "configs/codex-bedrock.toml"
+            },
+            "env": {
+                "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+                "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+                "AWS_SESSION_TOKEN": "${AWS_SESSION_TOKEN}",
+                "AWS_REGION": "us-west-2"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2fe25add-d87c-4cb5-b644-723ca4517c27",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.162.1",
+        "model_info": {
+            "name": "us.openai.gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 91450,
+        "n_cache_tokens": 76125,
+        "n_output_tokens": 3221,
+        "cost_usd": 0.0859397,
+        "model_usage": {
+            "us.openai.gpt-6.1-sol": {
+                "n_input_tokens": 91450,
+                "n_cache_tokens": 76125,
+                "n_output_tokens": 3221,
+                "cost_usd": 0.0859397
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-10-23T02:50:16.490399Z",
+    "finished_at": "2026-10-23T02:51:40.454243Z",
+    "environment_setup": {
+        "started_at": "2026-10-23T02:50:16.495598Z",
+        "finished_at": "2026-10-23T02:50:21.536152Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-10-23T02:50:21.536209Z",
+        "finished_at": "2026-10-23T02:50:39.904496Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-10-23T02:50:39.904847Z",
+        "finished_at": "2026-10-23T02:51:34.119150Z"
+    },
+    "verifier": {
+        "started_at": "2026-10-23T02:51:35.975274Z",
+        "finished_at": "2026-10-23T02:51:37.249737Z"
+    },
+    "step_results": null
+}

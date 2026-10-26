@@ -1,0 +1,106 @@
+{
+  "primary": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 3000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "one-page": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 3000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "none": [
+    {
+      "id": "A",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 10000
+    },
+    {
+      "id": "B",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    {
+      "id": "C",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 3000
+    },
+    {
+      "id": "X",
+      "date": "2026-03-01",
+      "status": "cancelled",
+      "amount_cents": 20000
+    }
+  ],
+  "three-pages": [
+    {
+      "id": "D",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 6500
+    },
+    {
+      "id": "E",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 2200
+    },
+    {
+      "id": "F",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 1700
+    },
+    {
+      "id": "G",
+      "date": "2026-03-01",
+      "status": "paid",
+      "amount_cents": 3300
+    }
+  ]
+}

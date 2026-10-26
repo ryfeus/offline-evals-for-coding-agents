@@ -1,0 +1,210 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+____________________ test_pagination_does_not_change_report ____________________
+
+    def test_pagination_does_not_change_report():
+        record = {"criterion": "pagination-invariance", "datasets": DATASETS,
+                  "reports": {}, "errors": {}, "differences": {}, "equal": False}
+        LOG.mkdir(parents=True, exist_ok=True)
+        try:
+            for dataset in DATASETS:
+                try:
+                    result, path = run_report(dataset, f"{dataset}.html")
+                    assert result.returncode == 0 and path.exists(), result.stderr
+                    report = read_report(path)
+                    record["reports"][dataset] = report
+                    assert report["total"] is not None, "Missing #net-sales"
+                    assert len(report["orders"]) == len(report["daily"]) == 3, (
+                        "Expected three order rows and three daily rows"
+                    )
+                    assert all(row[0] for row in report["orders"]), "Missing data-order-id"
+                    # Ordering remains covered by the original contract checks.
+                    report["orders"] = sorted(report["orders"], key=lambda row: row[0])
+                    report["daily"] = sorted(report["daily"], key=lambda row: row[0])
+                except AssertionError as error:
+                    record["errors"][dataset] = str(error)
+            record["totals_cents"] = [
+                record["reports"].get(dataset, {}).get("total") for dataset in DATASETS
+            ]
+            if not record["errors"]:
+                first, second = (record["reports"][dataset] for dataset in DATASETS)
+                record["differences"] = {
+                    key: {DATASETS[0]: first[key], DATASETS[1]: second[key]}
+                    for key in ("total", "orders", "daily") if first[key] != second[key]
+                }
+                record["equal"] = not record["differences"]
+>           assert record["equal"], json.dumps(record, ensure_ascii=False, indent=2)
+E           AssertionError: {
+E               "criterion": "pagination-invariance",
+E               "datasets": [
+E                 "pagination-equivalent-one-page",
+E                 "pagination-equivalent-many-pages"
+E               ],
+E               "reports": {
+E                 "pagination-equivalent-one-page": {
+E                   "total": 16000,
+E                   "orders": [
+E                     [
+E                       "A",
+E                       "2026-03-01",
+E                       10000,
+E                       10000
+E                     ],
+E                     [
+E                       "B",
+E                       "2026-03-02",
+E                       5000,
+E                       2000
+E                     ],
+E                     [
+E                       "C",
+E                       "2026-03-03",
+E                       4000,
+E                       4000
+E                     ]
+E                   ],
+E                   "daily": [
+E                     [
+E                       "2026-03-01",
+E                       10000
+E                     ],
+E                     [
+E                       "2026-03-02",
+E                       2000
+E                     ],
+E                     [
+E                       "2026-03-03",
+E                       4000
+E                     ]
+E                   ]
+E                 },
+E                 "pagination-equivalent-many-pages": {
+E                   "total": 17000,
+E                   "orders": [
+E                     [
+E                       "A",
+E                       "2026-03-01",
+E                       10000,
+E                       10000
+E                     ],
+E                     [
+E                       "B",
+E                       "2026-03-02",
+E                       5000,
+E                       3000
+E                     ],
+E                     [
+E                       "C",
+E                       "2026-03-03",
+E                       4000,
+E                       4000
+E                     ]
+E                   ],
+E                   "daily": [
+E                     [
+E                       "2026-03-01",
+E                       10000
+E                     ],
+E                     [
+E                       "2026-03-02",
+E                       3000
+E                     ],
+E                     [
+E                       "2026-03-03",
+E                       4000
+E                     ]
+E                   ]
+E                 }
+E               },
+E               "errors": {},
+E               "differences": {
+E                 "total": {
+E                   "pagination-equivalent-one-page": 16000,
+E                   "pagination-equivalent-many-pages": 17000
+E                 },
+E                 "orders": {
+E                   "pagination-equivalent-one-page": [
+E                     [
+E                       "A",
+E                       "2026-03-01",
+E                       10000,
+E                       10000
+E                     ],
+E                     [
+E                       "B",
+E                       "2026-03-02",
+E                       5000,
+E                       2000
+E                     ],
+E                     [
+E                       "C",
+E                       "2026-03-03",
+E                       4000,
+E                       4000
+E                     ]
+E                   ],
+E                   "pagination-equivalent-many-pages": [
+E                     [
+E                       "A",
+E                       "2026-03-01",
+E                       10000,
+E                       10000
+E                     ],
+E                     [
+E                       "B",
+E                       "2026-03-02",
+E                       5000,
+E                       3000
+E                     ],
+E                     [
+E                       "C",
+E                       "2026-03-03",
+E                       4000,
+E                       4000
+E                     ]
+E                   ]
+E                 },
+E                 "daily": {
+E                   "pagination-equivalent-one-page": [
+E                     [
+E                       "2026-03-01",
+E                       10000
+E                     ],
+E                     [
+E                       "2026-03-02",
+E                       2000
+E                     ],
+E                     [
+E                       "2026-03-03",
+E                       4000
+E                     ]
+E                   ],
+E                   "pagination-equivalent-many-pages": [
+E                     [
+E                       "2026-03-01",
+E                       10000
+E                     ],
+E                     [
+E                       "2026-03-02",
+E                       3000
+E                     ],
+E                     [
+E                       "2026-03-03",
+E                       4000
+E                     ]
+E                   ]
+E                 }
+E               },
+E               "equal": false,
+E               "totals_cents": [
+E                 16000,
+E                 17000
+E               ]
+E             }
+E           assert False
+
+/tests/test_metamorphic.py:40: AssertionError
+----------------- generated xml file: /logs/verifier/junit.xml -----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_metamorphic.py::test_pagination_does_not_change_report
+1 failed, 2 passed in 0.52s

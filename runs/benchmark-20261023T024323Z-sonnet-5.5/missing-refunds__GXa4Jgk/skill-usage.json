@@ -1,0 +1,51 @@
+{
+  "task": "missing-refunds",
+  "model": "us.anthropic.claude-sonnet-5-5",
+  "trial": "runs/benchmark-20261023T024323Z-sonnet-5.5/missing-refunds__GXa4Jgk",
+  "reward": {
+    "reward": 1.0
+  },
+  "exception": null,
+  "usage": {
+    "n_input_tokens": 112119,
+    "n_cache_tokens": 103152,
+    "n_output_tokens": 2253,
+    "cost_usd": 0.055256700000000006,
+    "model_usage": {
+      "claude-sonnet-5-5": {
+        "n_input_tokens": 112119,
+        "n_cache_tokens": 103152,
+        "n_output_tokens": 2253,
+        "cost_usd": 0.055256700000000006
+      }
+    },
+    "rollout_details": null,
+    "metadata": null
+  },
+  "trajectory": "runs/benchmark-20261023T024323Z-sonnet-5.5/missing-refunds__GXa4Jgk/agent/trajectory.json",
+  "trajectory_sha256": "555e46da54c8d57221f95adceac9cd93956d7f71b3e778e55fabc5bd7e6dec66",
+  "skills": {
+    "inspect-report-services": {
+      "status": "read",
+      "artifact": "runs/benchmark-20261023T024323Z-sonnet-5.5/missing-refunds__GXa4Jgk/artifacts/skills/inspect-report-services/SKILL.md",
+      "sha256": "28b7aa8b3648f9fc26c35ac216dbdc3ce037143da320dc43d39d98f81619aec4",
+      "evidence": [
+        {
+          "step_id": 3,
+          "tool_call_id": "toolu_bdrk_0185uvxCE7KpH9mPYZYrLu3J",
+          "tool": "Bash",
+          "arguments": {
+            "command": "cd report_app; cat client.py report.py __main__.py; cat ../.claude/skills/inspect-report-services/SKILL.md"
+          },
+          "complete_skill_body_in_observation": true
+        }
+      ]
+    },
+    "validate-sales-report": {
+      "status": "not_observed",
+      "artifact": "runs/benchmark-20261023T024323Z-sonnet-5.5/missing-refunds__GXa4Jgk/artifacts/skills/validate-sales-report/SKILL.md",
+      "sha256": "1349816e9c12606c493500bb0d444458e4e3a5f33488facc27ff0c7ca91e50da",
+      "evidence": []
+    }
+  }
+}
