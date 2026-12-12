@@ -1,60 +1,58 @@
-# Три задачи Harbor
+# Three Harbor tasks
 
-Эта папка — один локальный dataset `benchmark`. Каждая задача самодостаточна:
+This directory contains one local dataset named `benchmark`. Each task runs independently.
 
-- [daily-breakdown](daily-breakdown/instruction.md): добавить дневную разбивку.
-- [partial-refund](partial-refund/instruction.md): учесть частичный возврат.
-- [missing-refunds](missing-refunds/instruction.md): исправить пагинацию и объяснить причину.
+- Add a daily breakdown of net sales in [daily-breakdown](daily-breakdown/instruction.md).
+- Account for a partial refund in [partial-refund](partial-refund/instruction.md).
+- Find and fix a pagination bug and explain the cause in [missing-refunds](missing-refunds/instruction.md).
 
-В каждой папке лежат `instruction.md`, `task.toml`, полный `environment/`,
-`tests/` и `solution/`. Исходники приложения, сервисы и verifier продублированы
-намеренно: задачу можно читать, менять и запускать отдельно. Подготовка не нужна.
-Fixtures находятся в `environment/orders/fixtures.json` и
-`environment/refunds/fixtures.json`; ожидания verifier — в `tests/cases.json`.
-В `environment/skills/` лежат `inspect-report-services` и `validate-sales-report`.
-Они попадают в `/skills` внутри main-контейнера и доступны Claude Code и Codex
-через native skills_dir и project skills paths, включая интерактивный режим.
+Each task includes `instruction.md`, `task.toml`, `environment/`, `tests/`, and `solution/`.
+The application, services, and verifier are duplicated so you can read, edit, and run any
+task on its own. The order and refund fixtures are in `environment/orders/fixtures.json`
+and `environment/refunds/fixtures.json`. The verifier reads expected results from `tests/cases.json`.
 
-Общая `benchmark/persona.md` задаёт роль заказчика и выбирает первый запрос и
-уточнения только для текущего задания. Каждый trial — новый независимый диалог.
-Модель user, версия CLI, ACP bridge, лимиты и путь к persona находятся в
-`configs/interactive/<agent>.yaml`. Четыре готовых config можно передать напрямую
-Harbor после клонирования. В task.toml остаются нативные поля `[agent]`,
-`[verifier]`, `[environment]` и `[[artifacts]]`.
+The main container exposes the `inspect-report-services` and `validate-sales-report` skills
+from `environment/skills/` at `/skills`. Claude Code and Codex can discover them through
+`skills_dir` and the project skill paths, including in interactive mode.
 
-Из корня репозитория, с работающим Docker:
+The shared `benchmark/persona.md` defines the customer's role and selects an opening request
+and follow-ups for the current task. Each trial starts a new conversation. The four job
+configurations in `configs/interactive/<agent>.yaml` specify the user model, CLI version,
+ACP bridge, limits, and persona path. Each `task.toml` uses Harbor's native `[agent]`,
+`[verifier]`, `[environment]`, and `[[artifacts]]` sections.
+
+Run these commands from the repository root with Docker running.
 
 ```sh
-# Все три задачи в одном job и dataset:
+# Run all three tasks in one job on one dataset
 uvx harbor==0.24.0 run -p benchmark -a oracle -e docker -n 1 -r 0 \
   -o "$PWD/runs"
 uvx harbor==0.24.0 run -p benchmark -a nop -e docker -n 1 -r 0 \
   -o "$PWD/runs"
 
-# Одна задача, сохраняя имя dataset в Harbor:
+# Run one task while keeping its dataset name in Harbor
 uvx harbor==0.24.0 run -p benchmark -i missing-refunds -a oracle -e docker -n 1 -r 0 \
   -o "$PWD/runs"
 ```
 
-Интерактивный запуск из корня репозитория после успешного check.py,
-с работающим Docker и экспортированными AWS credentials:
+For interactive runs, start Docker, run `scripts/check.py` successfully, and export your
+AWS credentials. Run these commands from the repository root.
 
 ```sh
-# Один job с тремя trials, dataset benchmark, Luna 6 в обеих ролях:
+# Run three trials with Luna 6 as the coding agent and Sonnet 5.5 as the synthetic user
 uvx harbor==0.24.0 run -p benchmark -c configs/interactive/luna.yaml
 
-# Один trial с тем же config:
+# Run one trial with the same configuration
 uvx harbor==0.24.0 run -p benchmark -i daily-breakdown -c configs/interactive/luna.yaml
 
-# Необязательный runner с gate, экспортом credentials и сбором артефактов:
+# Use the optional runner to check the gate, export credentials, and collect artifacts
 uv run python scripts/run_interactive.py all --agent luna --skip-judge
 uv run python scripts/run_interactive.py partial-refund --agent luna --skip-judge
 ```
 
-`all` запускает один job; trials выполняются последовательно в независимых средах.
-Все четыре interactive config используют общую persona. `luna.yaml` использует
-Luna 6 также как synthetic user; остальные configs сохраняют Sonnet 5.5 в этой роли.
-`--skip-judge` отключает дополнительный Sonnet judge в runner для Luna-only запусков.
-Прямой Harbor command не вызывает этот judge.
+`all` runs one job with sequential trials in independent environments. All four interactive
+configurations use the shared persona and Sonnet 5.5 as the synthetic user. In `luna.yaml`,
+Luna 6 is the coding agent. Pass `--skip-judge` to the runner to disable the optional Sonnet
+explanation judge. Direct Harbor commands skip this judge.
 
-[Полный check, Bedrock-конфигурации и просмотр результатов](../README.md).
+See the [full gate, Bedrock configurations, and results viewer](../README.md).

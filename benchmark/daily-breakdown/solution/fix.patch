@@ -28,16 +28,16 @@
 +        for day, amount in sorted(days.items())
 +    )
      return (
-         '<!doctype html><html lang="ru"><meta charset="utf-8">'
-         '<title>Отчёт о продажах</title><body>'
+         '<!doctype html><html lang="en"><meta charset="utf-8">'
+         '<title>Sales report</title><body>'
 @@ -31,5 +38,8 @@
-         f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
-         '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
-         '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+         f'<p>Net sales, USD: <strong id="net-sales">{money(total)}</strong></p>'
+         '<table id="orders"><thead><tr><th>Order</th><th>Date</th>'
+         '<th>Amount, USD</th><th>Net, USD</th></tr></thead>'
 -        f'<tbody>{table}</tbody></table></body></html>'
 +        f'<tbody>{table}</tbody></table>'
-+        '<h2>Выручка по дням</h2><table id="daily-sales">'
-+        '<thead><tr><th>Дата</th><th>Net, USD</th></tr></thead>'
++        '<h2>Daily net sales</h2><table id="daily-sales">'
++        '<thead><tr><th>Date</th><th>Net, USD</th></tr></thead>'
 +        f'<tbody>{daily}</tbody></table></body></html>' 
      )
 --- a/report_app/client.py

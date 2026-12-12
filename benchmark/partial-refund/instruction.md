@@ -1,3 +1,3 @@
-После частичного возврата мартовский отчёт показывает неправильную выручку. Исправь расчёт. Полный возврат и заказы без возврата должны продолжать обрабатываться корректно.
+After a partial refund, the March report shows the wrong revenue. Fix the calculation. Fully refunded orders and orders without refunds must still be handled correctly.
 
-Код приложения и README находятся в `/app`. Изменяй приложение; результат должен создаваться командой из README.
+The application code and README are in `/app`. Update the application so the command in the README generates the report.

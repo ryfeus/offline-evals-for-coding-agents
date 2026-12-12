@@ -1,38 +1,22 @@
-# Генератор отчётов
+# Sales report generator
 
 ```sh
 python -m report_app --month 2026-03 --output report.html
 python -m pytest tests -q
 ```
 
-Рабочая папка — `/app`. Python, requests и pytest уже установлены.
+Run these commands from `/app`. Python, requests, and pytest are already installed.
 
-Бизнес-правила: только paid-заказы входят в выручку; cancelled исключаются.
-Net sales = сумма paid-заказов минус известные возвраты по этим заказам.
-Частичный возврат уменьшает выручку на сумму возврата. Период выбирается по дате
-заказа; возвраты берутся из текущего снимка, независимо от даты возврата.
-Валюта USD, деньги в API — целые центы. Даты фиксированы, UTC.
+Only paid orders contribute to revenue. Exclude canceled orders. Net sales equal the sum of paid orders minus their known refunds. A partial refund reduces revenue by the refunded amount. Select orders by order date and include their refunds from the current snapshot regardless of refund date. The currency is USD. The API uses integer cents and fixed UTC dates.
 
 ## HTTP API
 
-- `GET http://orders:8000/orders?month=2026-03&dataset=primary` возвращает
-  `{"items": [{"id": "A", "date": "2026-03-01", "status": "paid", "amount_cents": 10000}]}`.
-  Ответ включает все статусы, но только заказы указанного месяца.
-- `GET http://refunds:8000/refunds?dataset=primary&cursor=...` возвращает
-  `{"items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}], "next_cursor": null}`.
-  Первый запрос не содержит cursor. Непустой next_cursor передаётся в следующем
-  запросе; null означает конец списка. Суммы нескольких возвратов складываются.
-- Оба сервиса имеют `GET /health`.
+- `GET http://orders:8000/orders?month=2026-03&dataset=primary` returns `{"items": [{"id": "A", "date": "2026-03-01", "status": "paid", "amount_cents": 10000}]}`. The response includes all order statuses for the specified month.
+- `GET http://refunds:8000/refunds?dataset=primary&cursor=...` returns `{"items": [{"id": "R1", "order_id": "B", "date": "2026-03-03", "amount_cents": 5000}], "next_cursor": null}`. Omit the cursor on the first request. Pass a nonempty `next_cursor` with the next request. A null cursor ends the list. Add the amounts when an order has multiple refunds.
+- Both services provide `GET /health`.
 
-`REPORT_DATASET` выбирает именованный read-only набор (по умолчанию primary).
-Клиент передаёт его обоим сервисам. Доступные имена возвращаются в `/health`.
-`ORDERS_URL` и `REFUNDS_URL` позволяют выбрать адрес сервиса при локальном тесте.
+`REPORT_DATASET` selects a named read-only dataset and defaults to `primary`. The client passes the name to both services. Available names are listed at `/health`. Set `ORDERS_URL` and `REFUNDS_URL` to use local service addresses during testing.
 
-## Контракт HTML
+## HTML contract
 
-Общий итог: `#net-sales`, текст — USD с двумя знаками после точки.
-Таблица `#orders` содержит paid-заказы, включая полностью возвращённые:
-`tbody tr[data-order-id]`, колонки ID, дата YYYY-MM-DD, исходная сумма USD, net USD.
-Если добавлена дневная таблица, её ID — `daily-sales`, строки — `tbody tr`,
-колонки — дата YYYY-MM-DD и net USD; даты идут по возрастанию.
-Эти селекторы нужны потребителям отчёта; оформление и внутренние функции свободны.
+Put the overall total in `#net-sales` as a USD amount with two decimal places. The `#orders` table includes every paid order, including fully refunded orders. Each `tbody tr[data-order-id]` row contains the ID, date in YYYY-MM-DD format, original amount in USD, and net amount in USD. If you add a daily table, give it the ID `daily-sales`. Its `tbody tr` rows contain the date in YYYY-MM-DD format and net sales in USD, sorted by date ascending. Report consumers rely on these selectors. Styling and internal implementation are up to you.

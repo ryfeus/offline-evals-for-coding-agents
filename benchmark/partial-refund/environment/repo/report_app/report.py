@@ -25,11 +25,11 @@ def render_report(month, rows):
         for row in rows
     )
     return (
-        '<!doctype html><html lang="ru"><meta charset="utf-8">'
-        '<title>Отчёт о продажах</title><body>'
-        f'<h1>Продажи за {escape(month)}</h1>'
-        f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
-        '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
-        '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<title>Sales report</title><body>'
+        f'<h1>Sales for {escape(month)}</h1>'
+        f'<p>Net sales, USD: <strong id="net-sales">{money(total)}</strong></p>'
+        '<table id="orders"><thead><tr><th>Order</th><th>Date</th>'
+        '<th>Amount, USD</th><th>Net, USD</th></tr></thead>'
         f'<tbody>{table}</tbody></table></body></html>'
     )

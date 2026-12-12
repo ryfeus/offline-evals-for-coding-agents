@@ -1,3 +1,3 @@
-Добавь в мартовский отчёт разбивку чистой выручки по дням. Возвраты относить к дню исходного заказа. Сохрани общий итог и таблицу заказов. Покажи дни, в которые были оплаченные заказы, включая дни с нулевой итоговой выручкой.
+Add a daily breakdown of net sales to the March report. Attribute refunds to the original order date. Keep the overall total and order table. Show every day with paid orders, including days with zero net sales.
 
-Код приложения и README находятся в `/app`. Изменяй приложение; результат должен создаваться командой из README.
+The application code and README are in `/app`. Update the application so the command in the README generates the report.

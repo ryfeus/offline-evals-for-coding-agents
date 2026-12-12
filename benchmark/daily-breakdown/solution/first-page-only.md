@@ -1,6 +1,7 @@
 # Known first-page-only control
 
-`first-page-only.patch` contains only the `report_app/report.py` changes from:
+`first-page-only.patch` replays the `report_app/report.py` changes from the following saved trial,
+with the report labels translated to English.
 
 `runs/benchmark-20261012T182748Z-luna-6/daily-breakdown__wbcuGZh/changes.patch`
 

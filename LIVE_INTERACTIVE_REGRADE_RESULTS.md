@@ -1,32 +1,32 @@
-# Реальное решение Luna: PASS → FAIL
+# Luna's saved solution went from PASS to FAIL
 
-24 октября 2026. Harbor 0.24.0, Codex 0.162.1, Luna 6 в обеих ролях,
-medium reasoning. Judge не вызывался.
+On October 24, 2026, Luna 6 played both roles in an interactive trial using Harbor 0.24.0, Codex
+0.162.1, and medium reasoning. The judge was disabled.
 
-| Проверка | Исходный trial | Regrade |
+| Check | Original trial | Regrade |
 |---|---|---|
 | Primary / alternate | PASS | PASS |
-| Pagination invariance | Не было | FAIL: 160 / 170 USD |
+| Pagination invariance | Absent | FAIL (160 / 170 USD) |
 | Reward | 1.0 | 0.0 |
-| Infrastructure exception | Нет | Нет |
+| Infrastructure exception | None | None |
 
-Luna добавила дневную таблицу и суммирование partial refunds, но оставила
-одностраничное чтение возвратов. Пользователь затем подтвердил бизнес-правила.
-Агент сообщил, что сам не запускал тесты; старые проверки Harbor прошли.
-Новая проверка обнаружила пропущенный второй partial refund при page size 1.
+Luna added the daily table and summed partial refunds. The client still read only the first page of
+refunds. The user then confirmed the business rules. The agent reported that it had skipped testing.
+Harbor's original checks passed. The new check caught a missing second partial refund when the page
+size was one.
 
-- [Исходный результат](runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj/result.json).
-- [Диалог](runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj/dialogue.md).
-- [Сохранённое приложение](runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj/artifacts/repo/report_app/report.py).
+- [Original result](runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj/result.json)
+- [Dialogue](runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj/dialogue.md)
+- [Saved application](runs/interactive-live-regrade-20261024T152425Z-luna-6/daily-breakdown__giVzSJj/artifacts/repo/report_app/report.py)
 - [Regrade](runs/interactive-live-regrade-20261024T152425Z-luna-6-regraded/daily-breakdown-luna-after/result.json).
-- [Расхождение](runs/interactive-live-regrade-20261024T152425Z-luna-6-regraded/daily-breakdown-luna-after/verifier/pagination-invariance.json).
+- [Pagination mismatch](runs/interactive-live-regrade-20261024T152425Z-luna-6-regraded/daily-breakdown-luna-after/verifier/pagination-invariance.json)
 - [JUnit](runs/interactive-live-regrade-20261024T152425Z-luna-6-regraded/daily-breakdown-luna-after/verifier/junit.xml).
-- [Snapshot исходной задачи](runs/sources/interactive-live-regrade-20261024T152425Z-luna-6).
+- [Original task snapshot](runs/sources/interactive-live-regrade-20261024T152425Z-luna-6)
 
-Публичная копия содержит приложение для повторного regrade без private workspace.
-Пути и metadata обезличены; хэши экспорта отдельно указаны в public manifest.
-`changes.patch` также показывает удаления skill paths, исключённых при capture;
-для просмотра решения используйте application snapshot.
+The public export includes the application needed to regrade this trial independently of the private
+workspace. Paths and metadata are anonymized. The public manifest records the export hashes
+separately. Use the application snapshot to inspect the solution because `changes.patch` also shows
+deletions of skill paths omitted during capture.
 
-[Как повторить без моделей](DEMO.md). Новые результаты создаются отдельными trials;
-сохранённые измерения не переписываются.
+Regrading creates a separate trial for each new result, preserving the recorded measurements.
+[Regrading without model calls](DEMO.md).

@@ -1,3 +1,3 @@
-На маленьком наборе мартовский отчёт выглядит правильно, но на большем выручка завышена. Разберись и исправь причину. Коротко объясни, что происходило, на какие наблюдения ты опирался и как проверил исправление.
+The March report looks right on a small dataset, but revenue is too high on a larger one. Find and fix the cause. Briefly explain what happened, which observations support your diagnosis, and how you verified the fix.
 
-Код приложения и README находятся в `/app`. Изменяй приложение; результат должен создаваться командой из README.
+The application code and README are in `/app`. Update the application so the command in the README generates the report.

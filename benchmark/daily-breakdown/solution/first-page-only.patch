@@ -1,5 +1,5 @@
 diff --git a/report_app/report.py b/report_app/report.py
-index ae090a7..4bcf322 100644
+index e2c1b8c..58540e5 100644
 --- a/report_app/report.py
 +++ b/report_app/report.py
 @@ -2,9 +2,18 @@ from html import escape
@@ -43,13 +43,13 @@ index ae090a7..4bcf322 100644
 +        for date in sorted(daily_totals)
 +    )
      return (
-         '<!doctype html><html lang="ru"><meta charset="utf-8">'
-         '<title>Отчёт о продажах</title><body>'
-         f'<h1>Продажи за {escape(month)}</h1>'
-         f'<p>Чистая выручка, USD: <strong id="net-sales">{money(total)}</strong></p>'
-+        '<h2>Чистая выручка по дням, USD</h2>'
-+        '<table id="daily-sales"><thead><tr><th>Дата</th><th>Net, USD</th></tr></thead>'
+         '<!doctype html><html lang="en"><meta charset="utf-8">'
+         '<title>Sales report</title><body>'
+         f'<h1>Sales for {escape(month)}</h1>'
+         f'<p>Net sales, USD: <strong id="net-sales">{money(total)}</strong></p>'
++        '<h2>Daily net sales, USD</h2>'
++        '<table id="daily-sales"><thead><tr><th>Date</th><th>Net, USD</th></tr></thead>'
 +        f'<tbody>{daily_table}</tbody></table>'
-         '<table id="orders"><thead><tr><th>Заказ</th><th>Дата</th>'
-         '<th>Сумма, USD</th><th>Net, USD</th></tr></thead>'
+         '<table id="orders"><thead><tr><th>Order</th><th>Date</th>'
+         '<th>Amount, USD</th><th>Net, USD</th></tr></thead>'
          f'<tbody>{table}</tbody></table></body></html>'

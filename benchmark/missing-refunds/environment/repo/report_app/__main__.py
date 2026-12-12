@@ -6,7 +6,7 @@ from report_app.report import order_rows, render_report
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Отчёт о продажах")
+    parser = argparse.ArgumentParser(description="Sales report")
     parser.add_argument("--month", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
